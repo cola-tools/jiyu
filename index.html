@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="南京大屠杀死难者国家公祭日 · 五屏黑白纪念页面。第一屏为纪念馆官网公祭影像，第二至五屏以影像、档案与数字呈现史实与和平愿景。">
+<title>南京大屠杀死难者国家公祭日 · 黑白五屏</title>
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+:root{
+  --bg:#070707;
+  --bg-2:#0d0d0d;
+  --panel:#121212;
+  --ink:#f6f6f6;
+  --ink-2:#cfcfcf;
+  --ink-3:#9c9c9c;
+  --ink-4:#6f6f6f;
+  --line:rgba(255,255,255,.14);
+  --line-2:rgba(255,255,255,.26);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font:400 16px/1.9 var(--sans);overflow:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;filter:grayscale(1) contrast(1.06)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:#e6e6e6;color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:300;background:#fff;color:#000;padding:10px 16px;font-size:13px}
+.skip:focus{top:12px}
+
+/* ===== 顶部与页面框架 ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 clamp(18px,4vw,52px);background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+.topbar > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand-mark{font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:#fff;border:1px solid var(--line-2);padding:3px 7px;line-height:1.2}
+.brand-text{font-size:12px;letter-spacing:.18em;color:var(--ink-3);white-space:nowrap}
+.page-count{font-family:var(--serif);font-size:11px;letter-spacing:.22em;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.page-count b{color:#fff;font-weight:500}
+.deck{height:100vh;height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);isolation:isolate}
+.slide-inner{position:relative;z-index:2;width:min(1180px,calc(100% - clamp(40px,8vw,120px)));margin:auto;padding:82px 0 54px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;color:var(--ink-3);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:var(--line-2)}
+.slide-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.32;letter-spacing:.05em;color:var(--ink)}
+.slide-sub{margin-top:12px;font-size:clamp(12px,1.4vw,14px);line-height:1.9;color:var(--ink-3);letter-spacing:.06em}
+.page-num{position:absolute;right:clamp(20px,4vw,50px);bottom:26px;z-index:4;font-family:var(--serif);font-size:10.5px;letter-spacing:.18em;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.photo{position:relative;overflow:hidden;background:#1b1b1b;border:1px solid var(--line);margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.86));font-size:10px;line-height:1.55;letter-spacing:.04em;color:#d7d7d7}
+.photo.is-missing::before{content:"官方档案图片（加载失败）";position:absolute;inset:0 0 28px;display:grid;place-items:center;font-size:11px;color:#777;letter-spacing:.06em}
+.photo.is-missing img{display:none}
+.rule{height:1px;background:linear-gradient(90deg,var(--line-2),transparent);border:0}
+
+/* ===== 第一屏：视频 ===== */
+.slide--hero{background:#000}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.56;filter:grayscale(1) contrast(1.12) brightness(.78)}
+.hero-veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.5) 46%,rgba(0,0,0,.3) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.4),transparent 32%,rgba(0,0,0,.55) 100%)}
+.hero-veil::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.hero-inner{max-width:900px}
+.hero-kicker{font-size:11px;letter-spacing:.32em;color:#c8c8c8}
+.hero-title{margin:18px 0 16px;font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,7.2vw,6rem);line-height:1.22;letter-spacing:.07em;color:#fff}
+.hero-title span{display:block}
+.hero-sub{font-size:clamp(12px,1.5vw,14px);letter-spacing:.2em;color:#cfcfcf}
+.hero-number-row{display:flex;align-items:flex-end;gap:18px;margin-top:clamp(28px,5vh,52px)}
+.hero-number{font-family:var(--serif);font-size:clamp(4rem,12vw,9rem);line-height:.86;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.hero-number-label{padding-bottom:10px;font-size:12px;line-height:1.7;letter-spacing:.28em;color:#cfcfcf}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;letter-spacing:.12em;color:var(--ink);cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),transform .18s var(--ease)}
+.btn:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn:active{transform:scale(.975)}
+.btn--white{background:#f2f2f2;color:#000;border-color:#f2f2f2}
+.btn--white:hover{background:#fff}
+.video-credit{position:absolute;right:clamp(20px,4vw,50px);bottom:56px;z-index:4;font-size:9px;letter-spacing:.05em;color:#777;max-width:280px;text-align:right}
+.scroll-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:9px;letter-spacing:.28em;color:#8b8b8b}
+.scroll-hint::after{content:"";width:1px;height:28px;background:linear-gradient(#fff,transparent);animation:scrollLine 2.4s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.9;transform:translateY(6px)}}
+
+/* ===== 第二屏：历史 ===== */
+.slide--history{background:#0b0b0b}
+.slide--history::before{content:"1937";position:absolute;right:-.04em;top:-.12em;font-family:var(--serif);font-size:clamp(13rem,32vw,27rem);line-height:1;letter-spacing:-.05em;color:rgba(255,255,255,.035);pointer-events:none}
+.history-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:clamp(26px,4vw,42px)}
+.history-head .slide-title{max-width:760px}
+.history-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(22px,4vw,44px);align-items:stretch}
+.history-media{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:330px}
+.history-media .photo:first-child{grid-column:1/-1;height:190px}
+.history-media .photo:last-child{grid-column:1/-1;height:130px}
+.history-facts{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.big-stat{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.big-stat strong{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.85;color:#fff}
+.big-stat span{font-size:11px;letter-spacing:.2em;color:var(--ink-3);padding-bottom:6px}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini-stats div{padding:12px 6px;border-left:1px solid var(--line);font-size:10px;line-height:1.5;color:var(--ink-3)}
+.mini-stats div:first-child{border-left:0}
+.mini-stats b{display:block;font-family:var(--serif);font-size:18px;color:#fff;font-weight:500;margin-bottom:2px}
+.timeline-mini li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:11.5px;line-height:1.65;color:var(--ink-3)}
+.timeline-mini b{font-family:var(--serif);font-weight:500;color:#d8d8d8;letter-spacing:.03em}
+.history-note{font-size:10px;line-height:1.7;color:var(--ink-4);letter-spacing:.03em}
+
+/* ===== 第三屏：铁证 ===== */
+.slide--evidence{background:#0e0e0e}
+.evidence-head{text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+.evidence-head .slide-title{margin-top:10px}
+.evidence-head .slide-sub{max-width:600px;margin-left:auto;margin-right:auto}
+.evidence-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;grid-template-rows:1fr 1fr;gap:10px;height:min(52vh,390px)}
+.evidence-grid .photo:nth-child(1){grid-row:1/3;height:100%}
+.evidence-grid .photo:nth-child(2){grid-column:2/4;height:100%}
+.evidence-grid .photo:nth-child(3){grid-column:2;height:100%}
+.evidence-grid .photo:nth-child(4){grid-column:3;height:100%}
+.evidence-quote{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:10px}
+.evidence-quote p{font-family:var(--serif);font-size:clamp(1rem,2vw,1.35rem);line-height:1.7;color:#fff;letter-spacing:.04em}
+.evidence-quote cite{font-style:normal;font-size:9.5px;line-height:1.6;color:var(--ink-4);text-align:right;white-space:nowrap}
+.evidence-foot{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:10px;line-height:1.7;color:var(--ink-4)}
+.evidence-foot a{color:var(--ink-3);border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.evidence-foot a:hover{color:#fff}
+
+/* ===== 第四屏：三十万 ===== */
+.slide--mourn{background:#050505}
+.slide--mourn::before{content:"300000";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(10rem,30vw,26rem);line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none}
+.mourn-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:2}
+.mourn-copy .kicker{color:var(--ink-3)}
+.mourn-number{font-family:var(--serif);font-weight:500;font-size:clamp(4.2rem,13vw,9rem);line-height:.88;letter-spacing:.03em;color:#fff;margin-top:18px;font-variant-numeric:tabular-nums}
+.mourn-label{margin-top:8px;font-size:12px;letter-spacing:.55em;color:var(--ink-2);padding-left:.55em}
+.mourn-line{margin-top:18px;font-family:var(--serif);font-size:clamp(1rem,2vw,1.25rem);line-height:1.85;color:var(--ink-3);letter-spacing:.04em}
+.mourn-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.mourn-media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mourn-media .photo{height:min(40vh,330px)}
+.mourn-media .photo:first-child{transform:translateY(-16px)}
+.mourn-media .photo:last-child{transform:translateY(16px)}
+
+/* ===== 第五屏：和平与页脚 ===== */
+.slide--peace{background:#0b0b0b;align-items:stretch}
+.peace-bg{position:absolute;inset:0;z-index:0}
+.peace-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.55);opacity:.45}
+.peace-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.4) 100%),linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,rgba(0,0,0,.9) 100%)}
+.peace-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 180px);padding-bottom:80px}
+.peace-content .slide-title{font-size:clamp(2rem,5vw,4.2rem)}
+.peace-quote{max-width:720px;margin-top:20px;font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.35rem);line-height:2.05;color:#dedede;letter-spacing:.03em}
+.peace-source{margin-top:12px;font-size:10px;line-height:1.8;color:var(--ink-4)}
+.peace-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+.peace-links a{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.peace-links a:hover{color:#fff;border-color:#fff}
+.site-footer{position:absolute;left:0;right:0;bottom:0;z-index:3;border-top:1px solid var(--line);background:rgba(0,0,0,.62);padding:16px clamp(20px,4vw,50px) calc(16px + env(safe-area-inset-bottom))}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.footer-mark{font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:#fff}
+.footer-main{font-size:10px;line-height:1.8;color:var(--ink-3)}
+.footer-main b{color:#ddd;font-weight:500}
+.footer-actions{display:flex;gap:16px;font-size:10px;color:var(--ink-4)}
+.footer-actions a,.footer-actions button{font-size:10px;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--line-2);padding-bottom:1px;cursor:pointer}
+.footer-actions a:hover,.footer-actions button:hover{color:#fff}
+
+/* ===== 页面导航点 ===== */
+.rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:140;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 8px;background:rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.1);border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rail button{width:24px;height:24px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#888;font:500 9px/1 var(--serif);letter-spacing:.02em}
+.rail button::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;transition:transform .25s,background .25s}
+.rail button.is-active{color:#fff}
+.rail button.is-active::before{transform:scale(2);background:#fff}
+.rail .rail-line{width:1px;height:18px;background:rgba(255,255,255,.16)}
+.rail .rail-arrow{width:26px;height:26px;border:1px solid rgba(255,255,255,.18);color:#ddd;background:transparent}
+.rail .rail-arrow:hover{background:rgba(255,255,255,.12);color:#fff}
+.rail .rail-arrow svg{width:11px;height:11px}
+@media (max-width:900px){
+  .rail{display:none}
+}
+/* ===== 默哀弹层 ===== */
+.mourn-dialog{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.975);opacity:0;transition:opacity .26s var(--ease)}
+.mourn-dialog[hidden]{display:none}
+.mourn-dialog.is-open{opacity:1}
+.mourn-panel{width:min(520px,100%);text-align:center;padding:clamp(28px,6vw,46px);border:1px solid var(--line-2);background:#0b0b0b}
+.mourn-eyebrow{font-family:var(--serif);font-size:10px;letter-spacing:.28em;color:#aaa}
+.mourn-title{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:.3em;color:#fff;padding-left:.3em;margin:8px 0 10px}
+.mourn-desc{font-size:12px;line-height:1.9;color:#999}
+.mourn-timer{position:relative;width:128px;height:128px;margin:22px auto 12px}
+.mourn-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mourn-ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.4}
+.mourn-ring{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;transition:stroke-dashoffset .22s linear}
+.mourn-count{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;font-family:var(--serif);font-size:40px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;padding-top:45px}
+.mourn-count span:last-child{font-family:var(--sans);font-size:9px;letter-spacing:.18em;color:#999;margin-left:5px}
+.mourn-live{min-height:1.8em;font-size:11.5px;letter-spacing:.06em;color:#bbb;margin:0 0 18px}
+.mourn-actions{display:flex;justify-content:center}
+.mourn-actions .btn{min-width:150px}
+html.is-locked,body.is-locked{overflow:hidden}
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .topbar{height:56px;padding:0 16px}
+  .brand-mark{font-size:16px}
+  .brand-text{display:none}
+  .slide-inner{width:calc(100% - 36px);padding:76px 0 76px}
+  .hero-title{font-size:clamp(2rem,9.6vw,3.4rem)}
+  .hero-number{font-size:clamp(3.4rem,16vw,6rem)}
+  .hero-number-row{gap:12px;margin-top:24px}
+  .hero-number-label{font-size:10px;letter-spacing:.16em;padding-bottom:5px}
+  .hero-actions{margin-top:22px}
+  .history-head{display:block}
+  .history-head .slide-title{margin-top:12px;font-size:clamp(1.7rem,7vw,2.5rem)}
+  .history-grid{grid-template-columns:1fr;gap:16px}
+  .history-media{min-height:0;grid-template-columns:1fr 1fr;gap:8px}
+  .history-media .photo:first-child{grid-column:1/-1;height:16vh}
+  .history-media .photo:last-child{grid-column:1/-1;height:10vh}
+  .history-facts{gap:12px}
+  .timeline-mini li{grid-template-columns:70px 1fr;font-size:10.5px;padding:5px 0}
+  .evidence-grid{grid-template-columns:1.25fr .75fr .75fr;height:34vh}
+  .evidence-quote{display:block}
+  .evidence-quote cite{display:block;text-align:left;margin-top:6px}
+  .mourn-grid{grid-template-columns:1fr;gap:18px}
+  .mourn-number{font-size:clamp(3.8rem,17vw,6.4rem);margin-top:10px}
+  .mourn-media .photo{height:21vh}
+  .mourn-media .photo:first-child{transform:none}
+  .mourn-media .photo:last-child{transform:none}
+  .peace-content{min-height:calc(100svh - 150px);padding-bottom:70px}
+  .peace-quote{font-size:clamp(.96rem,3.8vw,1.15rem);margin-top:14px}
+  .site-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .footer-inner{gap:8px}
+  .footer-main{font-size:9px}
+  .footer-actions{display:none}
+  .video-credit{right:16px;bottom:46px;font-size:8px;max-width:180px}
+  .scroll-hint{bottom:10px}
+  .slide--history::before,.slide--mourn::before{font-size:15rem}
+}
+@media (max-width:560px){
+  .slide-inner{padding-top:70px;padding-bottom:70px}
+  .hero-title{font-size:clamp(1.8rem,9.2vw,2.6rem)}
+  .hero-sub{font-size:10px;letter-spacing:.14em}
+  .hero-number-row{margin-top:18px}
+  .hero-number{font-size:clamp(3rem,17vw,4.6rem)}
+  .hero-actions{gap:9px}
+  .btn{min-height:42px;padding:0 16px;font-size:11.5px}
+  .history-media .photo:first-child{height:15vh}
+  .history-media .photo:last-child{height:9vh}
+  .mini-stats b{font-size:16px}
+  .evidence-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;height:auto}
+  .evidence-grid .photo:nth-child(1){grid-column:1/-1;grid-row:auto;height:18vh}
+  .evidence-grid .photo:nth-child(2){grid-column:1/-1;grid-row:auto;height:14vh}
+  .evidence-grid .photo:nth-child(3),.evidence-grid .photo:nth-child(4){height:12vh}
+  .evidence-quote{grid-column:1/-1;margin-top:4px}
+  .mourn-media .photo{height:17vh}
+  .mourn-line{font-size:.94rem}
+  .peace-links{gap:8px 14px}
+  .peace-links a{font-size:9.5px}
+  .footer-mark{font-size:13px}
+  .footer-main{font-size:8.5px;line-height:1.6}
+}
+@media (max-width:900px) and (max-height:760px){
+  .slide-inner{padding-top:62px;padding-bottom:62px}
+  .history-head{margin-bottom:14px;padding-bottom:14px}
+  .history-media .photo:last-child{display:none}
+  .history-media .photo:first-child{height:18vh}
+  .timeline-mini li{padding:3px 0;font-size:10px}
+  .history-note{font-size:9px}
+  .evidence-head{margin-bottom:12px}
+  .evidence-grid .photo:nth-child(2){display:none}
+  .evidence-grid .photo:nth-child(1){height:22vh}
+  .evidence-grid .photo:nth-child(3),.evidence-grid .photo:nth-child(4){height:14vh}
+  .evidence-foot{display:none}
+  .evidence-quote{padding:10px 0}
+  .mourn-media .photo{height:15vh}
+  .peace-content{min-height:calc(100svh - 120px);padding-bottom:58px}
+  .site-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .footer-main{font-size:8.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .scroll-hint::after{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#page1">跳至内容</a>
+<header class="topbar">
+  <a class="brand" href="#page1" aria-label="南京大屠杀死难者国家公祭日，回到第一页">
+    <span class="brand-mark">12·13</span>
+    <span class="brand-text">南京大屠杀死难者国家公祭日</span>
+  </a>
+
+</header>
+
+<main class="deck" id="deck">
+  <!-- 01 -->
+  <section class="slide slide--hero" id="page1" aria-label="第一页：公祭日">
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="https://www.19371213.com.cn/sylm/tbsp/images/P020200708520928552747.jpg" aria-hidden="true">
+      <source src="https://www.19371213.com.cn/sylm/tbsp/202007/P020211213547560622079.mp4" type="video/mp4">
+    </video>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="slide-inner hero-inner">
+      <p class="hero-kicker">1937.12.13 — 1938.1 · 国家公祭日</p>
+      <h1 class="hero-title"><span>南京大屠杀死难者</span><span>国家公祭日</span></h1>
+      <p class="hero-sub">铭记历史 · 缅怀先烈 · 珍爱和平 · 开创未来</p>
+      <div class="hero-number-row">
+        <p class="hero-number">30万</p>
+        <p class="hero-number-label">遇难同胞<br>不是数字，是一个个名字</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn--white" type="button" data-mourn>静默一分钟</button>
+        <a class="btn" href="#page2">向下阅读</a>
+      </div>
+    </div>
+    <p class="video-credit">背景影像：侵华日军南京大屠杀遇难同胞纪念馆官网</p>
+    <span class="scroll-hint" aria-hidden="true">SCROLL</span>
+    <span class="page-num" aria-hidden="true">01 / 05</span>
+  </section>
+
+  <!-- 02 -->
+  <section class="slide slide--history" id="page2" aria-label="第二页：历史事实">
+    <div class="slide-inner">
+      <div class="history-head">
+        <div>
+          <p class="kicker">01 · 历史事实</p>
+          <h2 class="slide-title">1937年12月13日<br>南京沦陷</h2>
+        </div>
+        <p class="slide-sub">此后六周，30万以上同胞遇难。<br>历史有审判，真相有档案。</p>
+      </div>
+      <div class="history-grid">
+        <div class="history-media">
+          <figure class="photo">
+            <img src="https://www.19371213.com.cn/sylm/tbtp/201907/W020190717650171945105.jpg" alt="侵华日军南京大屠杀遇难同胞纪念馆，图源纪念馆官网" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+            <figcaption>纪念馆 · 图源：纪念馆官网</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="https://www.19371213.com.cn/sylm/zl/201904/W020190410578206930754.jpg" alt="南京大屠杀史实展，图源纪念馆官网" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+            <figcaption>南京大屠杀史实展 · 图源：纪念馆官网</figcaption>
+          </figure>
+        </div>
+        <div class="history-facts">
+          <div class="big-stat"><strong>30万+</strong><span>遇难同胞</span></div>
+          <div class="mini-stats">
+            <div><b>6周</b>暴行持续</div>
+            <div><b>858案</b>零散屠杀</div>
+            <div><b>15万+</b>收埋尸体</div>
+          </div>
+          <ol class="timeline-mini" aria-label="历史时间线">
+            <li><b>1937.07.07</b><span>卢沟桥事变，全民族抗战爆发</span></li>
+            <li><b>1937.11.12</b><span>上海沦陷，日军进逼南京</span></li>
+            <li><b>1937.12.13</b><span>南京沦陷，大屠杀开始</span></li>
+            <li><b>1946—1948</b><span>东京审判确认暴行事实</span></li>
+            <li><b>1947</b><span>南京审判，谷寿夫伏法</span></li>
+          </ol>
+          <p class="history-note">遇难人数在30万人以上——南京审判战犯军事法庭认定。</p>
+        </div>
+      </div>
+    </div>
+    <span class="page-num" aria-hidden="true">02 / 05</span>
+  </section>
+
+  <!-- 03 -->
+  <section class="slide slide--evidence" id="page3" aria-label="第三页：铁证">
+    <div class="slide-inner">
+      <header class="evidence-head">
+        <p class="kicker">02 · 铁证</p>
+        <h2 class="slide-title">报纸会泛黄，罪行不会褪色</h2>
+        <p class="slide-sub">报刊、照片、日记、判决书——多重证据链，指向同一个事实。</p>
+      </header>
+      <div class="evidence-grid">
+        <figure class="photo">
+          <img src="https://www.19371213.com.cn/sylm/xwzx/202612/W020261211371604464797.jpg" alt="日方报道成为南京大屠杀暴行铁证，图源纪念馆官网" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+          <figcaption>日方报道成暴行铁证 · 纪念馆官网</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="https://www.19371213.com.cn/collection/featured/202508/W020250801576837494982.jpg" alt="1986年徐志耕研究南京大屠杀的笔记手札，纪念馆馆藏" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+          <figcaption>研究笔记手札 · 纪念馆藏</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="https://www.19371213.com.cn/collection/featured/202508/W020250801569772296430.jpg" alt="1971年钮先铭著《还俗记》，纪念馆馆藏" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+          <figcaption>《还俗记》 · 纪念馆藏</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="https://www.saac.gov.cn/nj/images/nj_01.jpg" alt="《谷寿夫判决书》档案影印，中国第二历史档案馆藏" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+          <figcaption>《谷寿夫判决书》影印 · 中国第二历史档案馆</figcaption>
+        </figure>
+        <blockquote class="evidence-quote">
+          <p>“被害总数达30万人以上。尸横遍地，惨绝人寰。”</p>
+          <cite>——《谷寿夫判决书》1947年3月10日</cite>
+        </blockquote>
+      </div>
+      <div class="evidence-foot">
+        <span>图源：侵华日军南京大屠杀遇难同胞纪念馆官网 / 国家档案局</span>
+        <a href="https://www.19371213.com.cn/research/yjda/" target="_blank" rel="noopener noreferrer">查看馆方史料档案 →</a>
+      </div>
+    </div>
+    <span class="page-num" aria-hidden="true">03 / 05</span>
+  </section>
+
+  <!-- 04 -->
+  <section class="slide slide--mourn" id="page4" aria-label="第四页：三十万遇难同胞">
+    <div class="slide-inner">
+      <div class="mourn-grid">
+        <div class="mourn-copy">
+          <p class="kicker">03 · 三十万</p>
+          <p class="mourn-number">300000</p>
+          <p class="mourn-label">遇难同胞</p>
+          <p class="mourn-line">不是数字，是一个个名字。<br>一盏烛光，一份哀思。</p>
+          <div class="mourn-actions">
+            <button class="btn btn--white" type="button" data-mourn>静默一分钟</button>
+          </div>
+        </div>
+        <div class="mourn-media">
+          <figure class="photo">
+            <img src="https://www.19371213.com.cn/information/news/202612/W020261210520154761839.jpg" alt="南京大屠杀死难者纪念活动，图源纪念馆官网" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+            <figcaption>遗 · 念 · 纪念馆官网</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="https://www.19371213.com.cn/information/news/202612/W020261210517180159227.jpg" alt="南京大屠杀死难者祭念活动，图源纪念馆官网" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+            <figcaption>祭 · 念 · 纪念馆官网</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <span class="page-num" aria-hidden="true">04 / 05</span>
+  </section>
+
+  <!-- 05 -->
+  <section class="slide slide--peace" id="page5" aria-label="第五页：珍爱和平与页脚">
+    <div class="peace-bg" aria-hidden="true">
+      <img src="https://www.19371213.com.cn/sylm/zl/201904/W020190410577921437386.jpg" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="slide-inner peace-content">
+      <p class="kicker">04 · 珍爱和平</p>
+      <h2 class="slide-title">铭记历史，<br>是为了珍爱和平</h2>
+      <p class="peace-quote">我们为南京大屠杀死难者举行公祭仪式，是要唤起每一个善良的人们对和平的向往和坚守，而不是要延续仇恨。</p>
+      <p class="peace-source">——习近平在首个南京大屠杀死难者国家公祭仪式上的讲话，2014年12月13日</p>
+      <div class="peace-links">
+        <a href="https://www.19371213.com.cn/" target="_blank" rel="noopener noreferrer">纪念馆官网</a>
+        <a href="https://www.19371213.com.cn/collection/featured/" target="_blank" rel="noopener noreferrer">馆藏介绍</a>
+        <a href="https://www.19371213.com.cn/research/yjda/" target="_blank" rel="noopener noreferrer">史料档案</a>
+        <a href="https://www.saac.gov.cn/zt/2014-12/11/content_77681.htm" target="_blank" rel="noopener noreferrer">国家档案局</a>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-mark">12·13　南京大屠杀死难者国家公祭日</p>
+          <p class="footer-main">铭记历史 · 勿忘国耻 · 吾辈自强 · 珍爱和平</p>
+        </div>
+        <div>
+          <p class="footer-main"><b>资料来源：</b>侵华日军南京大屠杀遇难同胞纪念馆官网 / 国家档案局</p>
+          <p class="footer-main">馆址：南京市水西门大街418号 · 电话：025-86612230 · 非商业纪念页面</p>
+        </div>
+        <div class="footer-actions">
+          <a href="#page1">回到第一页</a>
+          <button type="button" data-mourn>静默一分钟</button>
+        </div>
+      </div>
+    </footer>
+
+  </section>
+</main>
+
+<nav class="rail" aria-label="页面导航">
+  <button class="rail-arrow" type="button" id="prevBtn" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" data-page="0" class="is-active" aria-label="第1页 公祭日"></button>
+  <button type="button" data-page="1" aria-label="第2页 历史事实"></button>
+  <button type="button" data-page="2" aria-label="第3页 铁证"></button>
+  <button type="button" data-page="3" aria-label="第4页 三十万"></button>
+  <button type="button" data-page="4" aria-label="第5页 珍爱和平"></button>
+  <button class="rail-arrow" type="button" id="nextBtn" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+</nav>
+
+<div class="mourn-dialog" id="mournDialog" role="dialog" aria-modal="true" aria-labelledby="mournTitle" aria-describedby="mournDesc" hidden>
+  <div class="mourn-panel">
+    <p class="mourn-eyebrow">1937.12.13 — 1938.1</p>
+    <h2 class="mourn-title" id="mournTitle">默哀</h2>
+    <p class="mourn-desc" id="mournDesc">请保持静默，向南京大屠杀死难者致哀。</p>
+    <div class="mourn-timer" aria-hidden="true">
+      <svg viewBox="0 0 120 120" focusable="false">
+        <circle class="mourn-ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="mourn-ring" id="mournRing" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"></circle>
+      </svg>
+      <p class="mourn-count"><span id="mournCount">60</span><span>秒</span></p>
+    </div>
+    <p class="mourn-live" id="mournLive" role="status" aria-live="polite"></p>
+    <div class="mourn-actions"><button class="btn" type="button" id="mournClose">结束默哀</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.rail [data-page]'));
+
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var current = 0;
+  var ticking = false;
+
+  function render(index, scroll) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('is-active', i === current);
+      dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+
+    if (scroll) slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var activeSlide = slides[current];
+    if (activeSlide && activeSlide.querySelector('.hero-video')) {
+      var v = activeSlide.querySelector('.hero-video');
+      if (v && v.play) v.play().catch(function () {});
+    }
+    if (current !== 0) {
+      var hv = document.getElementById('heroVideo');
+      if (hv && !hv.paused) hv.pause();
+    }
+  }
+
+  function onDeckScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var index = Math.round(deck.scrollTop / Math.max(1, deck.clientHeight));
+      render(index, false);
+      ticking = false;
+    });
+  }
+
+  if (deck) {
+    deck.addEventListener('scroll', onDeckScroll, { passive: true });
+    deck.addEventListener('keydown', function (event) {
+      var keys = ['ArrowDown', 'PageDown', ' '];
+      var back = ['ArrowUp', 'PageUp'];
+      if (keys.indexOf(event.key) !== -1) {
+        event.preventDefault();
+        render(current + 1, true);
+      } else if (back.indexOf(event.key) !== -1) {
+        event.preventDefault();
+        render(current - 1, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        render(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        render(slides.length - 1, true);
+      }
+    });
+  }
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () { render(parseInt(dot.getAttribute('data-page'), 10), true); });
+  });
+  if (prevBtn) prevBtn.addEventListener('click', function () { render(current - 1, true); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { render(current + 1, true); });
+  document.addEventListener('keydown', function (event) {
+    if (dialog && !dialog.hidden) return;
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+      event.preventDefault();
+      render(current + 1, true);
+    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+      event.preventDefault();
+      render(current - 1, true);
+    }
+  });
+  render(0, false);
+
+  var video = document.getElementById('heroVideo');
+  if (video && video.play) video.play().catch(function () {});
+
+  /* 静默一分钟 */
+  var dialog = document.getElementById('mournDialog');
+  var openers = Array.prototype.slice.call(document.querySelectorAll('[data-mourn]'));
+  if (dialog && openers.length) {
+    var ring = document.getElementById('mournRing');
+    var countEl = document.getElementById('mournCount');
+    var liveEl = document.getElementById('mournLive');
+    var closeBtn = document.getElementById('mournClose');
+    var TOTAL = 60;
+    var R = 54;
+    var CIRC = 2 * Math.PI * R;
+    var timer = null;
+    var endAt = 0;
+    var running = false;
+    var returnFocus = null;
+    var hideTimer = null;
+
+    if (ring) { ring.style.strokeDasharray = String(CIRC); ring.style.strokeDashoffset = '0'; }
+    function paint(remaining) {
+      if (!ring) return;
+      var p = Math.max(0, Math.min(1, remaining / TOTAL));
+      ring.style.strokeDashoffset = String(CIRC * (1 - p));
+    }
+    function lock(on) {
+      document.documentElement.classList.toggle('is-locked', on);
+      document.body.classList.toggle('is-locked', on);
+      if (deck) deck.style.overflow = on ? 'hidden' : '';
+    }
+    function finish() {
+      if (!running) return;
+      running = false;
+      if (timer) { window.clearInterval(timer); timer = null; }
+      if (countEl) countEl.textContent = '0';
+      paint(0);
+      if (liveEl) liveEl.textContent = '默哀毕，愿逝者安息。';
+      if (closeBtn) closeBtn.textContent = '返回页面';
+      dialog.classList.add('is-finished');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+    function tick() {
+      if (!running) return;
+      var remain = Math.max(0, (endAt - window.performance.now()) / 1000);
+      var shown = Math.ceil(remain);
+      if (countEl && countEl.textContent !== String(shown)) countEl.textContent = String(shown);
+      paint(remain);
+      if (remain <= 0.03) finish();
+    }
+    function open() {
+      if (!dialog.hidden) return;
+      if (hideTimer) { window.clearTimeout(hideTimer); hideTimer = null; }
+      returnFocus = document.activeElement;
+      dialog.hidden = false;
+      dialog.classList.remove('is-finished');
+      if (countEl) countEl.textContent = String(TOTAL);
+      paint(TOTAL);
+      if (liveEl) liveEl.textContent = '默哀开始，请保持静默。';
+      if (closeBtn) closeBtn.textContent = '结束默哀';
+      lock(true);
+      void dialog.offsetWidth;
+      dialog.classList.add('is-open');
+      running = true;
+      endAt = window.performance.now() + TOTAL * 1000;
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(tick, 200);
+      window.requestAnimationFrame(function () { if (closeBtn) closeBtn.focus({ preventScroll: true }); });
+    }
+    function close() {
+      if (dialog.hidden || !dialog.classList.contains('is-open')) return;
+      running = false;
+      if (timer) { window.clearInterval(timer); timer = null; }
+      dialog.classList.remove('is-open', 'is-finished');
+      hideTimer = window.setTimeout(function () {
+        dialog.hidden = true;
+        lock(false);
+        if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus({ preventScroll: true });
+        hideTimer = null;
+      }, 260);
+    }
+    openers.forEach(function (btn) { btn.addEventListener('click', open); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key === 'Tab') {
+        var list = Array.prototype.slice.call(dialog.querySelectorAll('button:not([disabled])'));
+        if (!list.length) return;
+        var first = list[0], last = list[list.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !dialog.hidden) { event.preventDefault(); close(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
