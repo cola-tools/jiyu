@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#210608" />
+<meta name="description" content="2027 丁未羊年 · 羊年祝福站：写下你的新年祝福，贴上祝福墙，做成贺卡送给朋友。" />
+<title>羊年祝福站 · 2027 新年快乐</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<style>
+  :root{
+    --gold:#f7d18b;
+    --gold-hi:#ffe9bd;
+    --gold-deep:#d99a45;
+    --cream:#fbf3e2;
+    --ink:#3c120d;
+    --red:#c8321f;
+    --red-deep:#8c1a1c;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --brush:"Ma Shan Zheng","Noto Serif SC","KaiTi","STKaiti",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  body{
+    font-family:var(--sans);font-weight:300;color:#fdeedd;
+    background:linear-gradient(180deg,#1c0508 0%, #27070b 34%, #1a0407 72%, #150305 100%);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,214,142,.35);color:#fff}
+  [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  img{max-width:100%}
+  button{font-family:inherit}
+
+  /* ============ 烟花画布 ============ */
+  #fw{position:fixed;inset:0;z-index:40;pointer-events:none;display:block}
+
+  /* ============ 导航 ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:22px;
+    padding:16px 5vw;transition:background .35s ease,padding .35s ease,border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(24,5,7,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom-color:rgba(255,214,142,.14);padding:10px 5vw;
+  }
+  .nav-brand{
+    display:flex;align-items:center;gap:9px;text-decoration:none;
+    color:#ffe9c4;font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:.12em;
+  }
+  .nav-logo{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  .nav-links{display:flex;gap:28px;margin-left:auto}
+  .nav-links a{
+    color:rgba(255,236,214,.82);font-size:14px;letter-spacing:.14em;text-decoration:none;
+    transition:color .25s ease;position:relative;padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:50%;right:50%;bottom:-2px;height:1px;
+    background:linear-gradient(90deg,transparent,#ffd88a,transparent);transition:left .3s ease,right .3s ease;
+  }
+  .nav-links a:hover{color:#ffd88a}
+  .nav-links a:hover::after{left:0;right:0}
+  .nav-cta{
+    padding:9px 20px;border-radius:999px;
+    background:linear-gradient(135deg,#ffedc2,#ffcf7c 52%,#eaa446);
+    color:#3a1a05;font-weight:700;font-size:13.5px;letter-spacing:.12em;text-decoration:none;
+    box-shadow:0 8px 22px -8px rgba(255,170,70,.6);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(255,170,70,.8)}
+
+  /* ============ 通用 ============ */
+  .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .section{position:relative;padding:118px 6vw;scroll-margin-top:40px;overflow:hidden;isolation:isolate}
+  .sec-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .sec-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .sec-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .kicker{font-size:12px;letter-spacing:.42em;color:#f3c27a;font-weight:500;text-transform:uppercase}
+  .sec-title{
+    font-family:var(--serif);font-weight:900;letter-spacing:.04em;line-height:1.28;
+    font-size:clamp(30px,4.4vw,52px);margin:14px 0 14px;
+    background:linear-gradient(180deg,#fff7e6 0%,#ffdfa5 55%,#eeb366 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sec-desc{color:rgba(250,232,214,.8);font-size:16px;line-height:1.9;letter-spacing:.02em}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    height:54px;padding:0 32px;border-radius:999px;border:none;cursor:pointer;
+    font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.14em;
+    text-decoration:none;white-space:nowrap;
+    transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,background .35s ease,border-color .35s ease,color .35s ease,filter .35s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn:disabled{opacity:.62;cursor:default;transform:none}
+  .btn-gold{
+    background:linear-gradient(135deg,#ffecc0 0%,#ffcf7c 52%,#eaa446 100%);
+    color:#3a1a05;font-weight:700;
+    box-shadow:0 14px 36px -10px rgba(255,170,70,.65), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .btn-gold:hover{box-shadow:0 20px 48px -10px rgba(255,170,70,.8), inset 0 1px 0 rgba(255,255,255,.7)}
+  .btn-line{
+    background:rgba(30,6,9,.42);color:#ffe9c4;border:1px solid rgba(255,215,150,.55);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .btn-line:hover{border-color:rgba(255,215,150,.9);color:#fff3d8}
+  .btn-red{
+    background:linear-gradient(135deg,#e54b30 0%,#c22b1e 55%,#9c1b19 100%);
+    color:#fff4e2;font-weight:700;
+    box-shadow:0 16px 36px -12px rgba(200,50,30,.75), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-red:hover{filter:brightness(1.06)}
+  .btn-block{width:100%;height:56px;font-size:16px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ============ 灯笼（从区块顶边垂挂） ============ */
+  .lantern-rig{
+    position:absolute;top:0;z-index:1;display:flex;align-items:flex-start;
+    gap:clamp(10px,2.2vw,34px);pointer-events:none;user-select:none;
+  }
+  .lantern-rig.rig-left{left:clamp(6px,3vw,52px)}
+  .lantern-rig.rig-right{right:clamp(6px,3vw,52px)}
+  .lantern{
+    position:relative;width:var(--lw,clamp(56px,6.4vw,102px));padding-top:var(--drop,48px);
+    transform-origin:50% 0;animation:swing 6.6s ease-in-out infinite;will-change:transform;
+  }
+  .lantern::before{ /* 挂绳 */
+    content:"";position:absolute;left:50%;top:0;width:2px;height:var(--drop,48px);margin-left:-1px;
+    background:linear-gradient(180deg,rgba(255,214,142,.12),#ffd88a 36%,#c4832f 100%);
+  }
+  .lantern::after{ /* 挂扣金珠 */
+    content:"";position:absolute;left:50%;top:calc(var(--drop,48px) - 5px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff3cf,#e0a245 60%,#8a5216);
+    box-shadow:0 0 8px rgba(255,200,110,.7);
+  }
+  .lantern img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+  .lantern.big{--lw:clamp(70px,8vw,128px);--drop:36px}
+  .lantern.mid{--lw:clamp(54px,6.2vw,96px);--drop:92px;animation-delay:-2.3s;animation-duration:7.3s}
+  .lantern.small{--lw:clamp(46px,5.2vw,78px);--drop:58px;animation-delay:-1.1s;animation-duration:6.1s}
+  .lantern.tiny{--lw:clamp(40px,4.4vw,66px);--drop:70px;animation-delay:-3.2s;animation-duration:7.8s}
+  @keyframes swing{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
+  /* 首屏：右侧大灯笼让开导航链接与按钮，中号灯笼挂在上方开阔夜空里 */
+  .rig-heromid{display:none}
+  @media (min-width:861px){
+    .hero .lantern-rig.rig-right{right:8px;gap:0}
+    .hero .lantern-rig.rig-right .lantern.big{--drop:28px}
+    .rig-heromid{display:flex;right:26vw}
+    .rig-heromid .lantern{--lw:clamp(46px,4.4vw,68px);--drop:90px;animation-delay:-2.6s;animation-duration:7.1s}
+  }
+  @media (min-width:861px) and (max-width:1239px){
+    .rig-heromid{display:none}
+    .hero .lantern-rig.rig-right{right:2px}
+    .hero .lantern-rig.rig-right .lantern.big{--drop:58px}
+  }
+
+  /* ============ 首屏 ============ */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:0 6vw;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hero-img.desk{display:block;object-position:center}
+  .hero-img.mob{display:none;object-position:center top}
+  .hero-shade{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(13,3,5,.95) 0%, rgba(13,3,5,.86) 22%, rgba(13,3,5,.55) 42%, rgba(13,3,5,.14) 58%, rgba(13,3,5,0) 72%),
+      radial-gradient(46% 62% at 72% 58%, rgba(14,3,5,.42) 0%, rgba(14,3,5,.18) 55%, transparent 78%),
+      linear-gradient(180deg, rgba(13,3,5,.62) 0%, transparent 18%, transparent 74%, rgba(13,3,5,.6) 100%);
+  }
+  .hero .lantern-rig{z-index:2}
+  .hero-inner{position:relative;z-index:3;max-width:690px;padding-bottom:4vh}
+  .hero-inner > *{opacity:0;animation:rise 1.05s cubic-bezier(.16,1,.3,1) forwards}
+  .hero-inner > *:nth-child(1){animation-delay:.12s}
+  .hero-inner > *:nth-child(2){animation-delay:.24s}
+  .hero-inner > *:nth-child(3){animation-delay:.42s}
+  .hero-inner > *:nth-child(4){animation-delay:.58s}
+  .hero-inner > *:nth-child(5){animation-delay:.74s}
+  .hero-inner > *:nth-child(6){animation-delay:.9s}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:12px;letter-spacing:.46em;text-transform:uppercase;color:#ffd88a;font-weight:500}
+  .hero-title{
+    font-family:var(--brush);font-weight:400;line-height:1.04;letter-spacing:.02em;margin:14px 0 8px;
+    font-size:clamp(76px,10.2vw,162px);white-space:nowrap;
+    background:linear-gradient(180deg,#fff8e8 0%,#ffe2a8 46%,#f0aa4d 84%,#d98d36 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 30px rgba(255,170,80,.38)) drop-shadow(0 2px 0 rgba(80,18,8,.55));
+    padding-right:.06em;
+  }
+  .hero-tag{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--serif);font-weight:600;font-size:clamp(18px,1.9vw,26px);
+    letter-spacing:.14em;color:#ffe9c2;
+  }
+  .hero-tag::before,.hero-tag::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#ffd88a);flex:none}
+  .hero-tag::after{background:linear-gradient(90deg,#ffd88a,transparent)}
+  .hero-desc{margin-top:16px;font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.95;letter-spacing:.04em;color:rgba(252,236,218,.85);max-width:30em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-hint{margin-top:18px;font-size:12.5px;letter-spacing:.14em;color:rgba(255,224,188,.62)}
+
+  /* 写实金角羊（透明底，叠在夜景与祥云之上） */
+  .hero-ram{position:absolute;z-index:2;right:3.5vw;bottom:1.5vh;width:min(44vw,620px);pointer-events:none}
+  .hero-ram-glow{
+    position:absolute;left:50%;top:47%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,198,122,.36), rgba(255,158,88,.14) 52%, transparent 78%);
+    filter:blur(6px);
+  }
+  .hero-ram-cloud{
+    position:absolute;left:50%;bottom:-3%;width:118%;height:auto;transform:translateX(-50%);
+    opacity:.97;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));
+  }
+  .hero-ram-img{
+    position:relative;display:block;width:100%;height:auto;
+    filter:drop-shadow(0 26px 34px rgba(14,3,5,.62));
+    animation:ramBreath 6.2s ease-in-out infinite;transform-origin:50% 100%;
+  }
+  @keyframes ramBreath{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-9px) rotate(.7deg)}}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    color:rgba(255,230,200,.55);text-decoration:none;font-size:10px;letter-spacing:.42em;text-indent:.42em;
+  }
+  .scroll-cue i{width:1px;height:42px;background:linear-gradient(180deg,rgba(255,214,142,.9),transparent);position:relative;overflow:hidden;display:block}
+  .scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:#fff3d6;animation:drip 2.4s ease-in-out infinite}
+  @keyframes drip{0%{top:-40%}60%,100%{top:110%}}
+
+  /* ============ 抽签 ============ */
+  .qian{padding-top:146px}
+  .qian .sec-shade{
+    background:linear-gradient(180deg,#1c0508 0%, rgba(26,5,8,.36) 12%, rgba(26,5,8,.58) 48%, rgba(26,5,8,.42) 86%, #1b0407 100%);
+  }
+  .qian-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  .qian-visual{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 0 4px}
+  .qian-halo{
+    position:absolute;left:39%;top:48%;width:min(92%,430px);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,196,110,.36) 0%, rgba(255,160,80,.14) 46%, transparent 70%);
+    filter:blur(6px);pointer-events:none;
+  }
+  .qian-halo::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(255,214,142,.32)}
+  .qian-stage{
+    position:relative;width:min(100%,400px);aspect-ratio:705 / 1020;cursor:pointer;user-select:none;
+    -webkit-tap-highlight-color:transparent;outline:none;
+  }
+  .qian-stage:focus-visible{filter:drop-shadow(0 0 12px rgba(255,214,140,.65))}
+  .qian-shaker{
+    position:absolute;inset:0;transform-origin:50% 90%;will-change:transform;
+    animation:tubeIdle 5.6s ease-in-out infinite;
+    filter:drop-shadow(0 26px 30px rgba(0,0,0,.55));
+  }
+  @keyframes tubeIdle{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-5px)}}
+  .qian-stage.shaking .qian-shaker{animation:tubeShake 1.2s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes tubeShake{
+    0%{transform:rotate(0) translateY(0)}
+    7%{transform:rotate(-9deg) translateY(-7px)}
+    16%{transform:rotate(8.5deg) translateY(2px)}
+    26%{transform:rotate(-7.5deg) translateY(-6px)}
+    36%{transform:rotate(6.5deg) translateY(1px)}
+    46%{transform:rotate(-5.5deg) translateY(-5px)}
+    56%{transform:rotate(4.5deg) translateY(0)}
+    66%{transform:rotate(-3.5deg) translateY(-3px)}
+    76%{transform:rotate(2.6deg) translateY(0)}
+    86%{transform:rotate(-1.5deg)}
+    94%{transform:rotate(.8deg)}
+    100%{transform:rotate(0) translateY(0)}
+  }
+  .qian-tube-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;display:block;pointer-events:none;user-select:none}
+  .qian-sticks{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .qian-stick{
+    position:absolute;bottom:88.5%;width:auto;height:var(--h,30%);
+    transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--rot,0deg));
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));will-change:transform;
+  }
+  .qian-stage.shaking .qian-stick{animation:stickRattle .12s linear infinite alternate;animation-delay:var(--d,0s)}
+  @keyframes stickRattle{
+    from{transform:translateX(-50%) rotate(var(--ra,0deg)) translateY(0)}
+    to{transform:translateX(-50%) rotate(var(--rb,0deg)) translateY(-9%)}
+  }
+  .qian-pop{
+    position:absolute;left:39%;top:10.8%;width:4.7%;height:auto;z-index:5;opacity:0;pointer-events:none;
+    transform-origin:50% 100%;transform:translate(-50%,0);
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));will-change:transform,opacity;
+  }
+  .qian-pop.rise{
+    animation:stickRise 1.3s cubic-bezier(.22,.9,.3,1) both, stickGlow 1.6s ease-in-out .9s infinite alternate;
+  }
+  @keyframes stickRise{
+    0%{opacity:0;transform:translate(-50%,6%) rotate(0deg) scale(.94)}
+    10%{opacity:1}
+    46%{transform:translate(-50%,-64%) rotate(5deg) scale(1)}
+    62%{transform:translate(-50%,-50%) rotate(-3deg)}
+    76%{transform:translate(-50%,-58%) rotate(2deg)}
+    88%{transform:translate(-50%,-53.5%) rotate(-1deg)}
+    100%{opacity:1;transform:translate(-50%,-55%) rotate(0deg) scale(1)}
+  }
+  @keyframes stickGlow{
+    from{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 0 0 rgba(255,214,140,0))}
+    to{filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(255,214,140,.72))}
+  }
+  .qian-tip{margin-top:16px;font-size:12px;letter-spacing:.18em;color:rgba(255,228,196,.82);text-align:center;text-shadow:0 2px 10px rgba(24,4,6,.9)}
+
+  .qian-actions{margin-top:28px}
+  .fortune{display:none;margin-top:28px;perspective:900px}
+  .fortune.show{display:block}
+  .fortune-inner{
+    position:relative;background:linear-gradient(170deg,#fdf7ea,#f6e9d0);border-radius:20px;
+    padding:26px 28px 26px;color:var(--ink);
+    box-shadow:0 22px 50px -22px rgba(0,0,0,.7), inset 0 0 0 1px rgba(160,70,40,.16);
+    transform-origin:top center;animation:flipIn .9s cubic-bezier(.16,1,.3,1);
+    max-width:560px;
+  }
+  @keyframes flipIn{from{opacity:0;transform:rotateX(-62deg) translateY(-14px)}to{opacity:1;transform:none}}
+  .fortune-rank{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.2em;color:#b52a1c;font-weight:600}
+  .fortune-rank span{border:1.5px solid currentColor;border-radius:6px;padding:3px 9px 2px}
+  .fortune-rank em{font-style:normal;color:#a5826f;letter-spacing:.1em;font-weight:500}
+  .fortune-title{font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.6vw,32px);letter-spacing:.14em;color:#8c1a14;margin:14px 0 10px}
+  .fortune-text{font-family:var(--serif);font-size:16.5px;line-height:1.95;color:#4a1c14;letter-spacing:.02em}
+
+  /* ============ 祝福墙（分页 · 每页 6 条 · 等高六宫格） ============ */
+  .wall-sec{padding-top:164px;padding-bottom:112px}
+  .wall-sec .sec-shade{
+    background:linear-gradient(180deg,#1b0407 0%, rgba(24,5,7,.48) 10%, rgba(24,5,7,.66) 46%, rgba(24,5,7,.52) 86%, #190407 100%);
+  }
+  .wall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .wall-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .wall-count{
+    font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.1em;color:#ffe1ad;
+    border:1px solid rgba(255,214,142,.36);border-radius:999px;padding:8px 18px;
+    background:rgba(40,8,10,.4);white-space:nowrap;
+  }
+  .wall-mode{font-size:11.5px;letter-spacing:.12em;color:rgba(255,220,180,.55);text-align:right}
+  .wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;grid-auto-rows:1fr}
+  .wall-loading{grid-column:1 / -1;color:rgba(255,230,205,.6);font-size:14px;letter-spacing:.14em;padding:40px 0;text-align:center}
+  .wall-empty{
+    margin:6px auto 0;max-width:560px;padding:40px 26px 38px;text-align:center;
+    border:1px dashed rgba(255,214,142,.34);border-radius:18px;
+    background:rgba(28,6,9,.42);color:rgba(255,230,205,.78);font-size:15px;letter-spacing:.08em;
+  }
+  .wall-empty b{display:block;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.12em;color:#ffe6bd;margin-bottom:10px}
+  .wall-empty a{display:inline-block;margin-top:16px;padding:9px 22px;border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.1em;color:#3a1a05;background:linear-gradient(135deg,#ffedc2,#ffcf7c 52%,#eaa446)}
+  .wall-empty a:hover{filter:brightness(1.06)}
+
+  .bcard{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;min-height:292px;
+    border-radius:18px;padding:24px 24px 16px;color:var(--ink);
+    background:linear-gradient(168deg,#fdf7ea 0%,#f6ead2 100%);
+    box-shadow:0 16px 36px -18px rgba(0,0,0,.65), inset 0 0 0 1px rgba(160,70,40,.14);
+    transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;
+    animation:cardIn .72s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .bcard:hover{transform:translateY(-5px);box-shadow:0 24px 46px -18px rgba(0,0,0,.8), inset 0 0 0 1px rgba(160,70,40,.22)}
+  .bcard.s0{background:linear-gradient(168deg,#fdf7ea 0%,#f6ead2 100%)}
+  .bcard.s0::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#b5261b,#e0502f 30%,#f0c36a 50%,#e0502f 70%,#b5261b)}
+  .bcard.s1{
+    background:linear-gradient(168deg,#fffaf0,#f4e8d2);
+    box-shadow:0 16px 36px -18px rgba(0,0,0,.65), inset 0 0 0 1px rgba(190,130,50,.5), inset 0 0 0 6px #fbf2e1, inset 0 0 0 7px rgba(190,130,50,.4);
+  }
+  .bcard.s2{background:linear-gradient(168deg,#fff4e4,#f9e2c9);border-left:6px solid #c0392b}
+  .bcard.s3{background:radial-gradient(120% 90% at 100% 0%, rgba(200,60,40,.16), transparent 46%), linear-gradient(168deg,#fdf6ea,#f5e7d0)}
+  .bcard.s3::after{content:"";position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-right:2px solid rgba(190,110,50,.42);border-bottom:2px solid rgba(190,110,50,.42);border-radius:0 0 10px 0;pointer-events:none}
+  .bcard.s4{background:linear-gradient(160deg,#fbf0d7,#f1dcb2)}
+  .bcard.s5{background:radial-gradient(110% 80% at 0% 100%, rgba(200,70,60,.15), transparent 50%), linear-gradient(168deg,#fff6ee,#f8e3de)}
+  .bmotif{
+    position:absolute;right:6px;bottom:40px;width:96px;height:96px;color:#b5472f;opacity:.13;
+    fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
+  }
+  .bcard-top{display:flex;align-items:center;gap:11px;margin-bottom:13px;position:relative;z-index:1}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,#d6452c,#8e1c1a);color:#ffe9c4;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:17px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 12px -6px rgba(140,30,20,.7);
+  }
+  .bcard.s1 .avatar{background:linear-gradient(135deg,#c88a35,#8a5216)}
+  .bcard.s2 .avatar{background:linear-gradient(135deg,#c0392b,#6e1414)}
+  .bcard.s3 .avatar{background:linear-gradient(135deg,#b24a6e,#6e2040)}
+  .bcard.s4 .avatar{background:linear-gradient(135deg,#b8862f,#755016)}
+  .bcard.s5 .avatar{background:linear-gradient(135deg,#d85a4a,#8e2a3a)}
+  .bname{font-size:14.5px;font-weight:600;color:#5a1a12;letter-spacing:.03em}
+  .btime{font-size:11.5px;color:#a5826f;margin-top:2px;letter-spacing:.05em}
+  .bstamp{
+    margin-left:auto;font-size:11.5px;letter-spacing:.14em;color:#c0392b;
+    border:1.5px solid rgba(192,57,43,.72);border-radius:6px;padding:3px 8px 2px;
+    font-weight:600;transform:rotate(-4deg);white-space:nowrap;background:rgba(255,255,255,.35);
+  }
+  .bcard.s1 .bstamp{color:#a4621c;border-color:rgba(164,98,28,.7);transform:rotate(3deg)}
+  .bcard.s2 .bstamp{color:#b02a20;border-color:rgba(176,42,32,.72);transform:rotate(-5deg)}
+  .bcard.s3 .bstamp{color:#8f2c57;border-color:rgba(143,44,87,.62);transform:rotate(2deg)}
+  .bcard.s4 .bstamp{color:#94601a;border-color:rgba(148,96,26,.72);transform:rotate(-3deg)}
+  .bcard.s5 .bstamp{color:#bb3a5e;border-color:rgba(187,58,94,.62);transform:rotate(4deg)}
+  .bmsg{
+    position:relative;z-index:1;flex:1 1 auto;
+    font-family:var(--serif);font-weight:500;font-size:17.5px;line-height:1.85;letter-spacing:.03em;
+    color:var(--ink);word-break:break-word;
+  }
+  .bcard-foot{
+    position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding-top:12px;border-top:1px dashed rgba(140,60,30,.24);
+  }
+  .bid{font-size:11px;color:#b09483;letter-spacing:.1em}
+  .bshare{
+    background:none;border:none;cursor:pointer;font-size:13px;font-weight:600;
+    color:#b52a1c;letter-spacing:.06em;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 2px;transition:color .25s ease,transform .25s ease;
+  }
+  .bshare:hover{color:#e2492f;transform:translateX(2px)}
+  .bcard.isnew{animation:cardIn .7s cubic-bezier(.16,1,.3,1) backwards, glowPulse 2.6s ease-out 1}
+  @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes glowPulse{0%{box-shadow:0 0 0 0 rgba(255,190,110,.85), 0 16px 36px -18px rgba(0,0,0,.65)}100%{box-shadow:0 0 0 22px rgba(255,190,110,0), 0 16px 36px -18px rgba(0,0,0,.65)}}
+
+  /* 分页器 */
+  .wall-pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .pager-btn{
+    display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;cursor:pointer;
+    background:rgba(40,8,10,.58);border:1px solid rgba(255,214,142,.42);color:#ffe4b6;
+    font-size:13.5px;letter-spacing:.1em;
+    transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease,opacity .25s ease;
+  }
+  .pager-btn:hover:not(:disabled){background:rgba(120,26,22,.6);border-color:#ffd88a;color:#fff3d8;transform:translateY(-2px)}
+  .pager-btn:disabled{opacity:.32;cursor:default}
+  .pager-nums{display:flex;align-items:center;gap:8px}
+  .pager-num{
+    min-width:42px;height:42px;padding:0 8px;border-radius:12px;cursor:pointer;
+    border:1px solid rgba(255,214,142,.34);background:rgba(32,7,9,.55);color:#ffe4b6;
+    font-family:var(--serif);font-weight:700;font-size:15px;
+    transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .pager-num:hover{border-color:#ffd88a;color:#fff;transform:translateY(-2px)}
+  .pager-num.on{
+    background:linear-gradient(135deg,#ffecc0,#ffcf7c 52%,#eaa446);color:#3a1a05;border-color:transparent;
+    box-shadow:0 8px 20px -8px rgba(255,170,70,.7);cursor:default;transform:none;
+  }
+  .pager-dots{color:rgba(255,224,180,.55);padding:0 2px;letter-spacing:.1em}
+  .pager-info{width:100%;text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(255,224,186,.6);margin-top:2px}
+
+  /* ============ 写祝福 ============ */
+  .write{padding-top:150px;padding-bottom:128px}
+  .write .sec-shade{
+    background:linear-gradient(180deg,#190407 0%, rgba(24,5,8,.22) 12%, rgba(24,5,8,.5) 48%, rgba(24,5,8,.26) 86%, #150305 100%);
+  }
+  .write-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:center}
+  .write-side{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 0 58px}
+  .write-cloud{
+    position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+    width:min(122%,580px);height:auto;z-index:0;opacity:.97;pointer-events:none;
+    filter:drop-shadow(0 10px 16px rgba(0,0,0,.42));
+  }
+  .write-ram{
+    width:min(100%,420px);height:auto;position:relative;z-index:1;
+    filter:drop-shadow(0 30px 36px rgba(0,0,0,.58));
+    animation:floaty 5.6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-13px) rotate(1.4deg)}}
+  .write-glow{
+    position:absolute;left:50%;top:44%;width:min(92%,460px);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,180,100,.32) 0%, rgba(255,150,80,.1) 45%, transparent 70%);
+    filter:blur(8px);pointer-events:none;
+  }
+  .bubble{
+    position:absolute;top:4%;right:4%;z-index:2;
+    background:#fbf3e2;color:#7a1a14;font-family:var(--serif);font-weight:700;
+    font-size:15px;letter-spacing:.08em;padding:10px 16px;border-radius:16px 16px 16px 4px;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.6);transform:rotate(2.5deg);white-space:nowrap;
+  }
+  .bubble::after{
+    content:"";position:absolute;left:14px;bottom:-7px;
+    border:7px solid transparent;border-top-color:#fbf3e2;border-bottom:0;
+  }
+  .write-panel{
+    position:relative;z-index:1;
+    background:linear-gradient(170deg,#fdf7ea 0%,#f7ecd6 100%);
+    border-radius:28px;padding:44px 42px 32px;color:var(--ink);
+    box-shadow:0 34px 70px -30px rgba(0,0,0,.75), inset 0 0 0 1px rgba(160,70,40,.16);
+  }
+  .write-panel .kicker{color:#b8681f}
+  .write-panel .sec-title{
+    background:none;-webkit-background-clip:initial;background-clip:initial;color:#8c1a1c;
+    font-size:clamp(28px,3vw,40px);margin:12px 0 10px;
+  }
+  .write-panel .sec-desc{color:#6a4a3d;font-size:14.5px;line-height:1.85}
+  .write-panel form{margin-top:26px}
+  .field{margin-bottom:20px}
+  .field-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .field label,.field-top label{display:block;font-size:13px;font-weight:600;color:#8c3a2a;letter-spacing:.14em;margin-bottom:8px}
+  .field-top label{margin-bottom:0}
+  .link-btn{background:none;border:none;cursor:pointer;font-size:13px;font-weight:600;color:#c0392b;letter-spacing:.06em;padding:2px 0}
+  .link-btn:hover{color:#e2492f;text-decoration:underline}
+  .write-panel input[type=text],.write-panel textarea{
+    width:100%;background:#fffaf0;border:1.5px solid rgba(160,80,40,.28);border-radius:14px;
+    padding:14px 16px;font-family:var(--sans);font-size:16px;font-weight:400;color:var(--ink);
+    outline:none;transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .write-panel textarea{resize:vertical;min-height:98px;line-height:1.7}
+  .write-panel input[type=text]::placeholder,.write-panel textarea::placeholder{color:#b39885}
+  .write-panel input[type=text]:focus,.write-panel textarea:focus{border-color:#e2492f;box-shadow:0 0 0 4px rgba(226,73,47,.13)}
+  .counter{text-align:right;font-size:12px;color:#a5826f;margin-top:6px;letter-spacing:.05em}
+  .stamps{display:flex;flex-wrap:wrap;gap:10px}
+  .stamp-chip{
+    border:1.5px dashed rgba(190,70,40,.5);background:rgba(255,255,255,.55);color:#a3392a;
+    padding:7px 13px 6px;border-radius:9px;font-size:13.5px;letter-spacing:.1em;font-weight:600;
+    cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease;
+    font-family:var(--sans);
+  }
+  .stamp-chip:hover{transform:translateY(-2px);border-color:#c0392b}
+  .stamp-chip.on{
+    background:linear-gradient(135deg,#d6452c,#9a211c);color:#fff3df;border-color:transparent;
+    box-shadow:0 8px 18px -8px rgba(180,50,30,.7);
+  }
+  .form-note{margin-top:14px;font-size:12px;color:#a5826f;letter-spacing:.04em;text-align:center;line-height:1.7}
+
+  /* ============ 页脚 ============ */
+  .footer{position:relative;z-index:1;padding:0 6vw;overflow:hidden}
+  .footer-cloud{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);width:min(920px,96vw);opacity:.5;pointer-events:none}
+  .footer-in{
+    position:relative;z-index:1;max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,214,142,.16);
+    padding:40px 0 56px;text-align:center;
+  }
+  .footer-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.14em;color:#ffe1b0}
+  .footer-brand img{width:34px;height:34px;object-fit:contain}
+  .footer-line{margin-top:12px;font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:rgba(255,230,205,.75)}
+  .footer-small{margin-top:10px;font-size:12px;letter-spacing:.16em;color:rgba(255,220,185,.42)}
+
+  /* ============ 贺卡弹窗 ============ */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(8,1,2,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .modal-panel{
+    position:relative;z-index:1;width:100%;max-width:520px;max-height:94vh;max-height:94svh;overflow-y:auto;
+    background:linear-gradient(170deg,#2e090c,#1c0507);border:1px solid rgba(255,210,140,.28);
+    border-radius:26px;padding:20px 18px 22px;text-align:center;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+    animation:modalIn .55s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  .modal-close{
+    position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.08);border:none;color:#ffe9c4;font-size:22px;line-height:1;cursor:pointer;
+  }
+  .modal-close:hover{background:rgba(255,255,255,.16)}
+  .modal-stage{min-height:220px;display:flex;align-items:center;justify-content:center}
+  .card-loading{color:rgba(255,228,190,.75);font-size:14px;letter-spacing:.18em;animation:breathe 1.6s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+  #cardImg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 22px 50px -18px rgba(0,0,0,.85)}
+  .modal-tip{margin:13px 0 14px;font-size:12px;letter-spacing:.12em;color:rgba(255,225,190,.6)}
+  .modal-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .modal-actions .btn{height:48px;padding:0 24px;font-size:14px}
+
+  /* ============ 提示条 ============ */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);z-index:120;
+    background:rgba(22,5,7,.94);border:1px solid rgba(255,210,140,.4);color:#ffe9c4;
+    padding:12px 22px;border-radius:999px;font-size:14px;letter-spacing:.06em;
+    opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;
+    max-width:86vw;text-align:center;box-shadow:0 16px 40px -12px rgba(0,0,0,.8);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:1200px){
+    .hero-inner{max-width:58vw}
+    .hero-ram{width:min(40vw,540px);right:2vw}
+  }
+  @media (max-width:1024px){
+    .qian{padding-top:132px}
+    .qian-grid{grid-template-columns:1fr;gap:16px}
+    .qian-body{text-align:center}
+    .qian-actions{display:flex;justify-content:center}
+    .fortune{margin-left:auto;margin-right:25px;max-width:560px}
+    .write-grid{grid-template-columns:1fr;gap:18px}
+    .write-side{padding-bottom:34px;min-height:auto}
+    .write-ram{width:min(56vw,300px)}
+    .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:859px){
+    .hero{align-items:flex-start;justify-content:center;text-align:center;padding:12svh 20px 0}
+    .hero-inner{max-width:520px;padding-bottom:calc(min(80vw,360px) * 1.26)}
+    .hero-img.desk{display:none}
+    .hero-img.mob{display:block}
+    .hero-shade{
+      background:
+        linear-gradient(180deg, rgba(13,3,5,.86) 0%, rgba(13,3,5,.64) 22%, rgba(13,3,5,.12) 44%, rgba(13,3,5,.22) 62%, rgba(13,3,5,.62) 100%);
+    }
+    .hero .lantern-rig{display:none}
+    .hero-ram{left:50%;right:auto;bottom:1.2svh;width:min(80vw,360px);transform:translateX(-50%)}
+    .eyebrow{font-size:10.5px;letter-spacing:.34em}
+    .hero-title{font-size:clamp(62px,18.6vw,112px);margin:10px 0 8px}
+    .hero-tag{display:block;font-size:15px;letter-spacing:.08em;line-height:1.7}
+    .hero-tag::before,.hero-tag::after{display:none}
+    .hero-desc{font-size:13.5px;margin:10px auto 0;max-width:24em;line-height:1.85}
+    .hero-actions{justify-content:center;margin-top:24px;gap:10px}
+    .hero-actions .btn{height:48px;padding:0 22px;font-size:14px}
+    .hero-hint{margin-top:14px;font-size:11px;letter-spacing:.1em}
+    .scroll-cue{display:none}
+
+    .nav{padding:12px 18px}
+    .nav.scrolled{padding:8px 18px}
+    .nav-links{display:none}
+    .nav-cta{margin-left:auto;padding:8px 16px;font-size:12.5px}
+    .nav-brand{font-size:15px}
+    .nav-logo{width:30px;height:30px}
+
+    .section{padding:84px 20px}
+    .qian{padding-top:118px}
+    .wall-sec{padding-top:132px;padding-bottom:92px}
+    .write{padding-top:122px;padding-bottom:100px}
+    .lantern-rig{gap:10px}
+    .lantern.big{--lw:56px;--drop:22px}
+    .lantern.mid{--lw:44px;--drop:60px}
+    .lantern.small{--lw:38px;--drop:44px}
+    .lantern.tiny{--lw:34px;--drop:36px}
+
+    .qian-visual{padding:58px 0 2px}
+    .qian-stage{width:min(72vw,300px)}
+    .qian-body{text-align:center}
+    .fortune{margin:22px auto 0}
+    .sec-desc{font-size:14.5px}
+
+    .wall-head{margin-bottom:24px}
+    .wall-meta{flex-direction:row;align-items:center;gap:12px}
+    .wall-mode{text-align:left}
+    .wall-grid{grid-template-columns:1fr;gap:16px;grid-auto-rows:auto}
+    .bcard{min-height:0;padding:22px 20px 14px}
+    .bmotif{width:74px;height:74px;bottom:36px}
+    .wall-pager{gap:8px;margin-top:26px}
+    .pager-btn{height:40px;padding:0 14px;font-size:12.5px}
+    .pager-num{min-width:40px;height:40px;font-size:14px}
+
+    .write-side{padding-bottom:30px}
+    .write-ram{width:min(58vw,230px)}
+    .write-cloud{width:min(108%,340px)}
+    .bubble{font-size:12.5px;padding:8px 12px;top:0;right:6%}
+    .write-panel{padding:30px 20px 24px;border-radius:24px}
+    .modal{padding:10px}
+    .modal-panel{padding:16px 12px 18px;border-radius:22px}
+    .modal-actions .btn{height:46px;padding:0 18px;font-size:13.5px}
+    .footer-cloud{width:130%;opacity:.4}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-inner > *{animation:none;opacity:1}
+    .reveal{transition:none;opacity:1;transform:none}
+    .qian-shaker,.qian-stick,.qian-pop,.hero-ram-img,.write-ram,.lantern,.scroll-cue i::after{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fw" aria-hidden="true"></canvas>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">
+    <img class="nav-logo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uh06bH6CEozI4fx71bmcmFM0nJR" alt="羊年吉祥物" />
+    <span>羊年祝福站</span>
+  </a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#qian">羊年好签</a>
+    <a href="#wall">祝福墙</a>
+    <a href="#write">写祝福</a>
+  </nav>
+  <a class="nav-cta" href="#write">写祝福</a>
+</header>
+
+<main>
+  <!-- ===== 首屏 ===== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="hero-img desk" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EOksbYlE9oO2mzxj0jwclrGhnqg" alt="2027 丁未羊年新春夜景主视觉" />
+      <img class="hero-img mob" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F2WybMEn7oWGk7xDHuYcUfWTn5e" alt="" />
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="lantern-rig rig-right" aria-hidden="true">
+      <div class="lantern big"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+    <div class="lantern-rig rig-heromid" aria-hidden="true">
+      <div class="lantern"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+    <div class="lantern-rig rig-left" aria-hidden="true">
+      <div class="lantern small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+
+    <div class="hero-ram">
+      <span class="hero-ram-glow" aria-hidden="true"></span>
+      <img class="hero-ram-cloud" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TjrKbAm6LoCPsAxXDcHc4s3HnDh" alt="" aria-hidden="true" />
+      <img class="hero-ram-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VwsHbTNWloXurtxow5wcL6eAnHg" alt="2027 羊年写实金角羊" />
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">2027 · 丁未羊年 · Happy New Year</p>
+      <h1 class="hero-title">新年快乐</h1>
+      <p class="hero-tag">愿你羊年大吉 · 喜气洋洋 · 所愿皆所得</p>
+      <p class="hero-desc">写下你的新年祝福，让它留在这面属于所有人的墙上；也可以把它做成一张贺卡，送给心里那个人。</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#write">写下我的祝福</a>
+        <a class="btn btn-line" href="#qian">抽一支羊年好签</a>
+      </div>
+      <p class="hero-hint">轻触夜空，放一朵烟花 · 下滑看看大家的祝福</p>
+    </div>
+    <a class="scroll-cue" href="#qian" aria-label="向下滚动"><span>SCROLL</span><i></i></a>
+  </section>
+
+  <!-- ===== 抽签 ===== -->
+  <section class="section qian" id="qian">
+    <div class="sec-bg" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KbhabcZ9To8TYpxA62hcLwmXn1b" alt="" /></div>
+    <div class="sec-shade" aria-hidden="true"></div>
+    <div class="lantern-rig rig-right" aria-hidden="true">
+      <div class="lantern big"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+      <div class="lantern mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+
+    <div class="wrap qian-grid">
+      <div class="qian-visual reveal">
+        <div class="qian-halo" aria-hidden="true"></div>
+        <div class="qian-stage" id="qianTube" role="button" tabindex="0" aria-label="摇一摇签筒，抽一支羊年好签">
+          <div class="qian-shaker" id="qianShaker">
+            <div class="qian-sticks" id="qianSticks" aria-hidden="true"></div>
+            <img class="qian-tube-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X8NybiJRlop1V7xMN0ecreCunie" alt="" draggable="false" />
+          </div>
+          <img class="qian-pop" id="qianPop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KpXzbuCBWouRALx2YBRcW9FtnCc" alt="" aria-hidden="true" draggable="false" />
+        </div>
+        <p class="qian-tip reveal">轻点签筒或按钮，摇出一支好签</p>
+      </div>
+      <div class="qian-body">
+        <p class="kicker reveal">Lucky Draw · 羊年好签</p>
+        <h2 class="sec-title reveal">摇一摇，抽一支羊年好签</h2>
+        <p class="sec-desc reveal">签筒里装着 12 支签，每一支都是 2027 写给你的第一句悄悄话。</p>
+        <div class="qian-actions reveal">
+          <button id="drawBtn" class="btn btn-gold" type="button">摇一摇 · 抽一支</button>
+        </div>
+        <div class="fortune" id="fortune" aria-live="polite">
+          <div class="fortune-inner">
+            <div class="fortune-rank"><span id="fRank">上上签</span><em id="fNo">第 1 签</em></div>
+            <h3 class="fortune-title" id="fTitle">三羊开泰</h3>
+            <p class="fortune-text" id="fText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 祝福墙 ===== -->
+  <section class="section wall-sec" id="wall">
+    <div class="sec-bg" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BO90byCDAoC4DuxQ6fQcWq9Pnre" alt="" /></div>
+    <div class="sec-shade" aria-hidden="true"></div>
+    <div class="lantern-rig rig-right" aria-hidden="true">
+      <div class="lantern big"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+      <div class="lantern small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+
+    <div class="wrap">
+      <div class="wall-head" id="wallHead">
+        <div>
+          <p class="kicker reveal">Blessing Wall · 羊年祝福墙</p>
+          <h2 class="sec-title reveal">大家的羊年祝福</h2>
+          <p class="sec-desc reveal">每一句都来自路过这里的人。写下你的，让它也留在这里。</p>
+        </div>
+        <div class="wall-meta reveal">
+          <span class="wall-count" id="wallCount">— 条祝福</span>
+          <span class="wall-mode" id="wallMode"></span>
+        </div>
+      </div>
+      <div class="wall-grid" id="wallGrid">
+        <p class="wall-loading">正在取来大家的祝福…</p>
+      </div>
+      <div class="wall-empty" id="wallEmpty" hidden>
+        <b>这面墙还空着，等你写第一句</b>
+        每一句都来自真实来访的人，写下的祝福会一直留在这里。
+        <a href="#write">写下第一条羊年祝福 →</a>
+      </div>
+
+      <nav class="wall-pager" id="wallPager" aria-label="祝福墙分页" hidden>
+        <button class="pager-btn" id="pgPrev" type="button" aria-label="上一页">‹ 上一页</button>
+        <div class="pager-nums" id="pgNums"></div>
+        <button class="pager-btn" id="pgNext" type="button" aria-label="下一页">下一页 ›</button>
+        <p class="pager-info" id="pgInfo"></p>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===== 写祝福 ===== -->
+  <section class="section write" id="write">
+    <div class="sec-bg" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vl3ib71hlouqJwxdN5ScArSBn4f" alt="" /></div>
+    <div class="sec-shade" aria-hidden="true"></div>
+    <div class="lantern-rig rig-left" aria-hidden="true">
+      <div class="lantern big"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+      <div class="lantern mid"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+    <div class="lantern-rig rig-right" aria-hidden="true">
+      <div class="lantern small"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XGhPbloVBoXTlJx4WKAcaFyonOf" alt="" /></div>
+    </div>
+
+    <div class="wrap write-grid">
+      <div class="write-side reveal">
+        <div class="write-glow" aria-hidden="true"></div>
+        <div class="bubble">咩～ 轮到你了！</div>
+        <img class="write-ram" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uh06bH6CEozI4fx71bmcmFM0nJR" alt="羊年吉祥物小羊" />
+        <img class="write-cloud" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TjrKbAm6LoCPsAxXDcHc4s3HnDh" alt="" aria-hidden="true" />
+      </div>
+      <div class="write-panel reveal">
+        <p class="kicker">Write Your Wish</p>
+        <h2 class="sec-title">写下你的羊年祝福</h2>
+        <p class="sec-desc">提交后会出现在祝福墙上，所有来到这里的人都能看见；还能一键做成贺卡，分享给好朋友。</p>
+        <form id="wishForm" autocomplete="off">
+          <div class="field">
+            <label for="wName">怎么称呼你</label>
+            <input id="wName" name="name" type="text" maxlength="12" placeholder="昵称 / 名字（最多 12 字）" />
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="wMsg">你的新年祝福</label>
+              <button type="button" id="inspireBtn" class="link-btn">换一句灵感 ✦</button>
+            </div>
+            <textarea id="wMsg" name="message" maxlength="60" rows="3" placeholder="写下你的羊年祝福，比如：愿你新的一年喜气洋洋，所愿皆所得…"></textarea>
+            <div class="counter"><span id="wCount">0</span> / 60</div>
+          </div>
+          <div class="field">
+            <label id="stampLabel">挑一枚羊年印章（选填）</label>
+            <div class="stamps" id="stampList" role="radiogroup" aria-labelledby="stampLabel"></div>
+          </div>
+          <button id="submitBtn" class="btn btn-red btn-block" type="submit">贴上祝福墙 · 生成分享贺卡</button>
+          <p class="form-note">贴上墙后所有访问者都能看到 ✦ 请写下真诚友善的祝福</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <img class="footer-cloud" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TjrKbAm6LoCPsAxXDcHc4s3HnDh" alt="" aria-hidden="true" />
+  <div class="footer-in">
+    <div class="footer-brand">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uh06bH6CEozI4fx71bmcmFM0nJR" alt="" />
+      <span>羊年祝福站 · 2027</span>
+    </div>
+    <p class="footer-line">愿所求皆如愿，所行化坦途，所遇皆温柔</p>
+    <p class="footer-small">丁未羊年 · 新年快乐 ✦ 每一份祝福，都值得被认真对待</p>
+  </div>
+</footer>
+
+<!-- ===== 贺卡弹窗 ===== -->
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-label="新年祝福贺卡" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    <div class="modal-stage">
+      <div class="card-loading" id="cardLoading">正在为你画贺卡…</div>
+      <img id="cardImg" alt="新年祝福贺卡" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+    </div>
+    <p class="modal-tip">长按图片可保存 · 或点下方按钮</p>
+    <div class="modal-actions">
+      <a id="saveCardBtn" class="btn btn-gold" download="羊年祝福贺卡.png" href="#">保存图片</a>
+      <button id="shareCardBtn" class="btn btn-line" type="button">分享给好友</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     ① 站点配置（Supabase 接入：把下面两项填上并重新发布即可）
+     ================================================================ */
+  var SUPABASE = {
+    url: 'https://exdipzwvmjedhastxqgt.supabase.co',       // Supabase Project URL（结尾不要带斜杠）
+    anonKey: 'sb_publishable_nfOqAkyy-4Ptzm5-VDxsDw_tM8XOb4Y'    // Supabase publishable key（公开可写，仅靠 RLS 策略保护）
+  };
+  var SITE = {
+    name: '羊年祝福站',
+    url: ''        // 留空 = 自动使用当前页面地址（分享卡片上的二维码会指向这里）
+  };
+
+  /* 图片素材（已上传至平台托管） */
+  var ASSETS = {
+    ram: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uh06bH6CEozI4fx71bmcmFM0nJR',      // 剪纸吉祥物（导航 / 写祝福 / 贺卡）
+    stick: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KpXzbuCBWouRALx2YBRcW9FtnCc'    // 竹制签条
+  };
+
+  var TAU = Math.PI * 2;
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var pick = function (arr) { return arr[(Math.random() * arr.length) | 0]; };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function siteUrl() {
+    if (SITE.url && /^https?:\/\//.test(SITE.url)) return SITE.url;
+    return location.origin + location.pathname;
+  }
+
+  /* ================================================================
+     ② 工具：toast / 脚本加载
+     ================================================================ */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('load fail')); };
+      document.head.appendChild(s);
+    });
+  }
+  var qrReady = false, qrLoading = null;
+  function ensureQR() {
+    if (typeof window.qrcode === 'function') { qrReady = true; return Promise.resolve(true); }
+    if (qrLoading) return qrLoading;
+    qrLoading = loadScript('https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js')
+      .then(function () { if (typeof window.qrcode === 'function') return true; throw new Error('no qrcode'); })
+      .catch(function () {
+        return loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')
+          .then(function () { return typeof window.qrcode === 'function'; })
+          .catch(function () { return false; });
+      })
+      .then(function (ok) { qrReady = !!ok; qrLoading = null; return qrReady; });
+    return qrLoading;
+  }
+
+  /* ================================================================
+     ③ 数据层：Supabase REST（云端） / localStorage（本地体验模式）
+     ================================================================ */
+  var LS_KEY = 'ram2027_wall_v1';
+  var PAGE_SIZE = 6;         /* 祝福墙每页 6 条 */
+  var FETCH_LIMIT = 200;
+
+  function cloudOn() {
+    return /^https?:\/\/.+/.test(SUPABASE.url) && SUPABASE.anonKey.replace(/\s/g, '').length > 20;
+  }
+  function sbHeaders(extra) {
+    var h = {
+      'apikey': SUPABASE.anonKey,
+      'Authorization': 'Bearer ' + SUPABASE.anonKey
+    };
+    if (extra) { for (var k in extra) h[k] = extra[k]; }
+    return h;
+  }
+  function cleanText(s, max) {
+    s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+    return max ? s.slice(0, max) : s;
+  }
+  function normalizeRow(r) {
+    return {
+      id: r.id != null ? String(r.id) : ('c' + Date.now() + Math.random().toString(36).slice(2, 6)),
+      name: cleanText(r.name, 12) || '匿名网友',
+      message: cleanText(r.message, 60),
+      stamp: cleanText(r.stamp, 8) || '平安喜乐',
+      created_at: r.created_at || new Date().toISOString(),
+      mine: false
+    };
+  }
+
+  /* 祝福墙只呈现真实访客写下的祝福（云端 Supabase）；离线兜底仅保留本机自己写过的 */
+  function localList() {
+    var mine = [];
+    try { mine = JSON.parse(localStorage.getItem(LS_KEY) || '[]') || []; } catch (e) { mine = []; }
+    mine = mine.map(normalizeRow);
+    mine.forEach(function (x) { x.mine = true; });
+    return mine.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+  }
+
+  var cloudWarned = false;
+  function fetchBlessings() {
+    if (cloudOn()) {
+      return fetch(SUPABASE.url.replace(/\/+$/, '') + '/rest/v1/blessings?select=id,name,message,stamp,created_at&order=created_at.desc&limit=' + FETCH_LIMIT, {
+        headers: sbHeaders()
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (rows) {
+        if (!Array.isArray(rows)) throw new Error('bad payload');
+        return rows.map(normalizeRow);
+      }).catch(function (err) {
+        console.warn('[supabase fetch]', err);
+        if (!cloudWarned) { cloudWarned = true; showToast('云端祝福暂时没连上，稍后刷新试试'); }
+        return localList();
+      });
+    }
+    return Promise.resolve(localList());
+  }
+
+  function submitBlessing(payload) {
+    if (cloudOn()) {
+      return fetch(SUPABASE.url.replace(/\/+$/, '') + '/rest/v1/blessings', {
+        method: 'POST',
+        headers: sbHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (rows) {
+        var row = Array.isArray(rows) ? rows[0] : rows;
+        return normalizeRow(row && row.message ? row : payload);
+      });
+    }
+    var item = {
+      id: 'l' + Date.now() + Math.random().toString(36).slice(2, 6),
+      name: payload.name, message: payload.message, stamp: payload.stamp,
+      created_at: new Date().toISOString(),
+      mine: true
+    };
+    try {
+      var prev = JSON.parse(localStorage.getItem(LS_KEY) || '[]') || [];
+      prev.unshift(item);
+      localStorage.setItem(LS_KEY, JSON.stringify(prev.slice(0, 40)));
+    } catch (e) {}
+    return Promise.resolve(item);
+  }
+
+  /* ================================================================
+     ④ 时间 / 编号
+     ================================================================ */
+  function timeAgo(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    var s = Math.max(1, (Date.now() - t) / 1000);
+    if (s < 90) return '刚刚';
+    if (s < 3600) return Math.floor(s / 60) + ' 分钟前';
+    if (s < 86400) return Math.floor(s / 3600) + ' 小时前';
+    if (s < 86400 * 30) return Math.floor(s / 86400) + ' 天前';
+    var d = new Date(t);
+    return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  }
+  function cardNo(item) {
+    var s = String(item.id || item.created_at || 'x');
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return String(1000 + (h % 9000));
+  }
+
+  /* ================================================================
+     ⑤ 烟花引擎（全屏 canvas · 点击绽放 + 自动燃放 + 金粉浮尘）
+     ================================================================ */
+  var FW = (function () {
+    var cv = document.getElementById('fw');
+    var c = cv.getContext('2d');
+    var w = 0, h = 0, dpr = 1;
+    var rockets = [], sparks = [], dust = [];
+
+    function sprite(rgb) {
+      var s = document.createElement('canvas'); s.width = s.height = 64;
+      var g = s.getContext('2d');
+      var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grd.addColorStop(0, 'rgba(' + rgb + ',1)');
+      grd.addColorStop(.28, 'rgba(' + rgb + ',.6)');
+      grd.addColorStop(.62, 'rgba(' + rgb + ',.13)');
+      grd.addColorStop(1, 'rgba(' + rgb + ',0)');
+      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+      return s;
+    }
+    var SP = {
+      gold: sprite('255,208,120'), amber: sprite('255,172,86'), white: sprite('255,244,224'),
+      red: sprite('255,104,80'), rose: sprite('255,150,176'), teal: sprite('140,226,200'),
+      orange: sprite('255,140,60')
+    };
+    var PALETTES = [
+      ['gold', 'white', 'amber'], ['red', 'gold', 'white'], ['rose', 'gold', 'white'],
+      ['teal', 'white', 'gold'], ['amber', 'gold', 'orange'], ['rose', 'red', 'white']
+    ];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      dust = [];
+      var n = w < 700 ? 20 : 38;
+      for (var i = 0; i < n; i++) {
+        dust.push({ x: Math.random() * w, y: Math.random() * h, r: rand(.8, 2.2), vy: rand(8, 26), ph: rand(0, TAU), sp: rand(.3, .9), a: rand(.15, .5) });
+      }
+    }
+
+    function pushSpark(x, y, vx, vy, col, decay, size, drag, grav) {
+      if (sparks.length > 1300) return;
+      sparks.push({ x: x, y: y, vx: vx, vy: vy, col: col, life: 1, decay: decay, size: size, drag: drag, grav: grav });
+    }
+
+    function burst(x, y, opts) {
+      opts = opts || {};
+      var scale = clamp(Math.min(w, h) / 820, .7, 1.25);
+      var density = w < 700 ? .68 : 1;
+      var pal = opts.pal || pick(PALETTES);
+      var type = opts.type || pick(['peony', 'peony', 'peony', 'ring', 'willow', 'heart', 'double']);
+      var i, n, a, sp;
+
+      if (type === 'peony') {
+        n = Math.round(rand(72, 108) * density);
+        for (i = 0; i < n; i++) {
+          a = rand(0, TAU);
+          sp = rand(.8, 5.3) * scale * (Math.random() < .3 ? rand(.35, .6) : 1);
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, pick(pal), rand(.007, .013), rand(1.2, 2.4), .978, .034);
+        }
+      } else if (type === 'ring') {
+        n = Math.round(60 * density);
+        var a0 = rand(0, TAU);
+        for (i = 0; i < n; i++) {
+          a = a0 + i / n * TAU;
+          sp = rand(4.1, 4.7) * scale;
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, pal[0], .0108, 1.9, .982, .028);
+        }
+        var m = Math.round(30 * density);
+        for (i = 0; i < m; i++) {
+          a = a0 + i / m * TAU + .3;
+          sp = rand(2.1, 2.6) * scale;
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, pal[1] || 'white', .0115, 1.6, .982, .028);
+        }
+      } else if (type === 'willow') {
+        n = Math.round(92 * density);
+        for (i = 0; i < n; i++) {
+          a = rand(0, TAU);
+          sp = rand(.5, 3.2) * scale;
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp * .8 - .45, pick(['gold', 'amber', 'orange']), rand(.0046, .0068), rand(1.3, 2.3), .971, .066);
+        }
+      } else if (type === 'heart') {
+        n = Math.round(82 * density);
+        var rot = rand(-.18, .18);
+        var cx = Math.cos(rot), sx = Math.sin(rot);
+        for (i = 0; i < n; i++) {
+          var t = i / n * TAU;
+          var hx = 16 * Math.pow(Math.sin(t), 3);
+          var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          var k = rand(.26, .31) * scale;
+          pushSpark(x, y, (hx * cx - hy * sx) * k, (hx * sx + hy * cx) * k, i % 4 === 0 ? (pal[1] || 'white') : pal[0], rand(.008, .0115), rand(1.5, 2.3), .972, .038);
+        }
+      } else { /* double ring */
+        n = Math.round(46 * density);
+        var b0 = rand(0, TAU);
+        for (i = 0; i < n; i++) {
+          a = b0 + i / n * TAU;
+          sp = rand(4.3, 4.8) * scale;
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, pal[0], .0106, 1.9, .982, .028);
+        }
+        n = Math.round(34 * density);
+        for (i = 0; i < n; i++) {
+          a = -b0 + i / n * TAU;
+          sp = rand(2.3, 2.8) * scale;
+          pushSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp, pal[2] || pal[1] || 'white', .0112, 1.7, .982, .028);
+        }
+      }
+    }
+
+    function launch(x, ty, pal) {
+      var grav = .2;
+      var startY = h + 8;
+      var dist = Math.max(90, startY - ty);
+      var v0 = -Math.sqrt(2 * grav * dist * 1.02);
+      rockets.push({ x: x, y: startY, vy: v0, grav: grav, target: ty, pal: pal || pick(PALETTES), col: 'gold' });
+    }
+
+    var last = 0, nextAuto = 2.0;
+    function loop(now) {
+      var t = now / 1000;
+      var dt = Math.min(((now - last) / 1000) || .016, .05);
+      last = now;
+
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      c.globalCompositeOperation = 'lighter';
+
+      /* 金色浮尘 */
+      var i, p, s;
+      for (i = 0; i < dust.length; i++) {
+        p = dust[i];
+        p.y -= p.vy * dt;
+        p.x += Math.sin(t * p.sp + p.ph) * 14 * dt;
+        if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+        c.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(t * 1.4 + p.ph));
+        s = p.r * 4;
+        c.drawImage(SP.gold, p.x - s, p.y - s, s * 2, s * 2);
+      }
+
+      /* 上升的烟花弹 */
+      for (i = rockets.length - 1; i >= 0; i--) {
+        p = rockets[i];
+        p.vy += p.grav; p.y += p.vy; p.x += Math.sin(t * 23 + i) * .25;
+        if (Math.random() < .82) {
+          pushSpark(p.x + rand(-1.6, 1.6), p.y + rand(-4, 3), rand(-.3, .3), rand(.3, 1.2), Math.random() < .5 ? 'gold' : 'white', rand(.045, .07), rand(.8, 1.5), .96, .012);
+        }
+        if (p.vy >= -1.7 || p.y <= p.target) {
+          burst(p.x, p.y, { pal: p.pal });
+          rockets.splice(i, 1);
+        }
+      }
+
+      /* 火花 */
+      for (i = sparks.length - 1; i >= 0; i--) {
+        p = sparks[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.grav;
+        p.x += p.vx; p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        s = p.size * 5.6 * (0.35 + 0.65 * p.life);
+        c.globalAlpha = Math.min(1, p.life * 1.35);
+        c.drawImage(SP[p.col] || SP.gold, p.x - s, p.y - s, s * 2, s * 2);
+      }
+      c.globalAlpha = 1;
+
+      if (!reduceMotion && t > nextAuto) {
+        var rx = rand(w * .14, w * .86);
+        launch(rx, rand(h * .14, h * .42));
+        if (Math.random() < .28) launch(rand(w * .18, w * .82), rand(h * .16, h * .34));
+        nextAuto = t + rand(3.0, 6.2);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    requestAnimationFrame(function (now) { last = now; loop(now); });
+
+    return { burst: burst, launch: launch };
+  })();
+
+  /* 点空白处放烟花 */
+  window.addEventListener('pointerdown', function (e) {
+    var el = e.target;
+    if (el && el.closest && el.closest('a,button,input,textarea,label,select,.bcard,.qian-stage,.modal-panel,.write-panel,.fortune,.stamp-chip,.pager-btn,.pager-num')) return;
+    FW.burst(e.clientX, e.clientY);
+  }, { passive: true });
+
+  function celebrate() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var pts = [[w * .5, h * .26], [w * .26, h * .36], [w * .74, h * .3], [w * .42, h * .18]];
+    pts.forEach(function (p, i) {
+      setTimeout(function () { FW.burst(p[0] + rand(-40, 40), p[1] + rand(-26, 26)); }, i * 210);
+    });
+  }
+
+  /* ================================================================
+     ⑥ 羊年好签（签筒 + 12 支竹签，摇动 → 一支签弹出 → 签文翻牌）
+     ================================================================ */
+  var FORTUNES = [
+    { rank: '上上签', title: '三羊开泰', text: '冬去春来，万事开头顺。你惦记的那件事，会在春天给你回信。' },
+    { rank: '上上签', title: '喜气洋洋', text: '好运正在往你家赶，记得把门开着。今年你会常常笑出声。' },
+    { rank: '上上签', title: '羊眉吐气', text: '之前憋着的劲儿，今年都会派上用场；属于你的，会被你稳稳接住。' },
+    { rank: '上上签', title: '羊羊得意', text: '你比旁人口中的自己更值得被期待，放心大胆地往前走。' },
+    { rank: '上吉签', title: '平安喜乐', text: '家人闲坐，灯火可亲。一年到头，平平安安就是最大的赢。' },
+    { rank: '上吉签', title: '心想事成', text: '心里默念三遍的那件事，今年会悄悄向你靠近。' },
+    { rank: '上吉签', title: '顺风顺水', text: '路会越走越宽，遇见的都是愿意帮你的人。' },
+    { rank: '上吉签', title: '岁岁欢愉', text: '愿你今年少熬夜、多吃饭，常常开心，事事有回应。' },
+    { rank: '中吉签', title: '厚积薄发', text: '现在看起来没动静的努力，都在暗处长根；时候一到，自会开花。' },
+    { rank: '中吉签', title: '柳暗花明', text: '走到拐角别急，转过弯，光就来了。' },
+    { rank: '上上签', title: '财源广进', text: '钱包鼓一点，日子甜一点，想买的东西都能咬咬牙买下。' },
+    { rank: '上吉签', title: '喜结良缘', text: '无论友情还是爱情，愿你都被人放在心上，被认真对待。' }
+  ];
+  var STICK_COUNT = 12;
+  var drawing = false, lastFortune = -1;
+  var qianStage = document.getElementById('qianTube');
+  var qianSticks = document.getElementById('qianSticks');
+  var qianPop = document.getElementById('qianPop');
+  var drawBtn = document.getElementById('drawBtn');
+  var fortuneEl = document.getElementById('fortune');
+  var fRank = document.getElementById('fRank');
+  var fNo = document.getElementById('fNo');
+  var fTitle = document.getElementById('fTitle');
+  var fText = document.getElementById('fText');
+  var SHAKE_MS = 1200;
+
+  /* 把 12 支竹签插进签筒口（签底藏进筒口内，只露出上半截） */
+  function buildSticks() {
+    if (!qianSticks) return;
+    var html = '';
+    for (var i = 0; i < STICK_COUNT; i++) {
+      var t = i / (STICK_COUNT - 1);          /* 0..1 */
+      var off = (t - .5) * 2;                  /* -1..1 */
+      var x = 38.5 + off * 4.4 + rand(-.6, .6);           /* 签脚落在筒口内的位置（%） */
+      var h = rand(28.5, 33) + (1 - Math.abs(off)) * 2.4;  /* 签长（% 舞台高度），中间几支更高 */
+      var rot = off * 12 + rand(-2.2, 2.2);                /* 自然散开的角度 */
+      var ra = rot, rb = rot + (Math.random() < .5 ? -1 : 1) * rand(4.5, 9.5);
+      var delay = (Math.random() * .12).toFixed(2) + 's';
+      html += '<img class="qian-stick" src="' + ASSETS.stick + '" alt="" draggable="false" style="left:' +
+        x.toFixed(2) + '%;height:' + h.toFixed(1) + '%;--rot:' + rot.toFixed(1) + 'deg;--ra:' + ra.toFixed(1) + 'deg;--rb:' + rb.toFixed(1) + 'deg;--d:' + delay + '">';
+    }
+    qianSticks.innerHTML = html;
+  }
+
+  function drawFortune() {
+    if (drawing) return;
+    drawing = true;
+    drawBtn.disabled = true;
+    fortuneEl.classList.remove('show');
+    qianPop.classList.remove('rise');
+    qianStage.classList.remove('shaking');
+    void qianStage.offsetWidth;
+    qianStage.classList.add('shaking');
+    drawBtn.textContent = '摇签中…';
+
+    setTimeout(function () {
+      qianStage.classList.remove('shaking');
+      var idx = Math.floor(Math.random() * FORTUNES.length);
+      if (idx === lastFortune) idx = (idx + 1) % FORTUNES.length;
+      lastFortune = idx;
+      var f = FORTUNES[idx];
+      fRank.textContent = f.rank;
+      fNo.textContent = '第 ' + (idx + 1) + ' 签 · 共 12 签';
+      fTitle.textContent = f.title;
+      fText.textContent = f.text;
+
+      /* 签条从筒口升起 */
+      void qianPop.offsetWidth;
+      qianPop.classList.add('rise');
+
+      var r = qianStage.getBoundingClientRect();
+      FW.burst(r.left + r.width * .39, Math.max(40, r.top - r.height * .05));
+      setTimeout(function () { FW.burst(r.left + r.width * .72, r.top + r.height * .06); }, 230);
+
+      /* 签条升到最高处时，签文翻牌 */
+      setTimeout(function () {
+        fortuneEl.classList.remove('show');
+        void fortuneEl.offsetWidth;
+        fortuneEl.classList.add('show');
+        drawBtn.textContent = '再抽一支';
+        drawBtn.disabled = false;
+        drawing = false;
+        try { fortuneEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }, 620);
+    }, SHAKE_MS);
+  }
+  drawBtn.addEventListener('click', drawFortune);
+  qianStage.addEventListener('click', drawFortune);
+  qianStage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drawFortune(); } });
+
+  /* ================================================================
+     ⑦ 祝福墙（分页 · 每页 6 条 · 6 种卡片风格）
+     ================================================================ */
+  var WALL = [];
+  var curPage = 1;
+  var wallEl = document.getElementById('wallGrid');
+  var wallCountEl = document.getElementById('wallCount');
+  var wallModeEl = document.getElementById('wallMode');
+  var wallEmptyEl = document.getElementById('wallEmpty');
+  var pagerEl = document.getElementById('wallPager');
+  var pgPrev = document.getElementById('pgPrev');
+  var pgNext = document.getElementById('pgNext');
+  var pgNums = document.getElementById('pgNums');
+  var pgInfo = document.getElementById('pgInfo');
+  var wallHeadEl = document.getElementById('wallHead');
+
+  /* 6 种卡片角标纹样（祥云 / 羊角 / 梅花 / 铜钱 / 回纹 / 灯笼） */
+  var MOTIFS = [
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27c0-4 3-7 7-7 .6-4 4-7 8.4-6.6 2.2-3.6 7.6-3.6 9.8.2 4.4-.6 8 2.6 8 6.4 3 .2 5 2.2 5 5.2H5z"/><path d="M12 27c1.6-2.4 4.6-2.4 6 0M23 27c1.4-2.2 4.2-2.2 5.6 0"/></svg>',
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><path d="M30 9c-11-2-21 4-23 14-1.4 7 3 13 9 13 5 0 8.6-3.6 8.6-8 0-3.6-2.6-6-5.8-6-2.6 0-4.4 1.8-4.4 4.2"/></svg>',
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="9.5" r="6"/><circle cx="30" cy="16.8" r="6"/><circle cx="26.2" cy="28.7" r="6"/><circle cx="13.8" cy="28.7" r="6"/><circle cx="10" cy="16.8" r="6"/><circle cx="20" cy="20" r="3.4"/></svg>',
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><rect x="14.5" y="14.5" width="11" height="11"/></svg>',
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h28v28H6V12h22v16H12V18h10"/></svg>',
+    '<svg class="bmotif" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="10.5" ry="13"/><path d="M15 7h10M15 33h10M20 36v3M14 14c2 4 10 4 12 0M14 26c2-4 10-4 12 0"/></svg>'
+  ];
+
+  function makeCardEl(item, gi, isNew) {
+    var el = document.createElement('article');
+    var styleIdx = ((gi + Math.floor(gi / PAGE_SIZE)) % 6 + 6) % 6;
+    el.className = 'bcard s' + styleIdx + (isNew ? ' isnew' : '');
+    el.innerHTML = MOTIFS[styleIdx];
+
+    var top = document.createElement('div'); top.className = 'bcard-top';
+    var av = document.createElement('span'); av.className = 'avatar';
+    av.textContent = (item.name || '羊').trim().charAt(0) || '羊';
+    var who = document.createElement('div');
+    var nm = document.createElement('p'); nm.className = 'bname'; nm.textContent = item.name || '匿名网友';
+    var tm = document.createElement('p'); tm.className = 'btime'; tm.textContent = timeAgo(item.created_at) + (item.mine ? ' · 我的祝福' : '');
+    who.appendChild(nm); who.appendChild(tm);
+    var st = document.createElement('span'); st.className = 'bstamp'; st.textContent = item.stamp || '平安喜乐';
+    top.appendChild(av); top.appendChild(who); top.appendChild(st);
+
+    var msg = document.createElement('p'); msg.className = 'bmsg'; msg.textContent = item.message;
+
+    var foot = document.createElement('div'); foot.className = 'bcard-foot';
+    var no = document.createElement('span'); no.className = 'bid'; no.textContent = 'NO.' + cardNo(item);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bshare'; btn.textContent = '做成贺卡 →';
+    btn.addEventListener('click', function () { openCardModal(item); });
+    foot.appendChild(no); foot.appendChild(btn);
+
+    el.appendChild(top); el.appendChild(msg); el.appendChild(foot);
+    return el;
+  }
+
+  function totalPages() { return Math.max(1, Math.ceil(WALL.length / PAGE_SIZE)); }
+
+  function updateCount() {
+    wallCountEl.textContent = '已有 ' + WALL.length + ' 条祝福';
+    wallEmptyEl.hidden = WALL.length > 0;
+  }
+
+  function pageSeq(total, cur) {
+    var out = [], i;
+    if (total <= 7) { for (i = 1; i <= total; i++) out.push(i); return out; }
+    out.push(1);
+    var s = Math.max(2, cur - 1), e = Math.min(total - 1, cur + 1);
+    if (s > 2) out.push('...');
+    for (i = s; i <= e; i++) out.push(i);
+    if (e < total - 1) out.push('...');
+    out.push(total);
+    return out;
+  }
+
+  function renderPager() {
+    if (!WALL.length) { pagerEl.hidden = true; return; }
+    pagerEl.hidden = false;
+    var total = totalPages();
+    pgPrev.disabled = curPage <= 1;
+    pgNext.disabled = curPage >= total;
+    pgNums.innerHTML = '';
+    pageSeq(total, curPage).forEach(function (p) {
+      if (p === '...') {
+        var d = document.createElement('span'); d.className = 'pager-dots'; d.textContent = '…';
+        pgNums.appendChild(d); return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pager-num' + (p === curPage ? ' on' : '');
+      b.textContent = String(p);
+      if (p === curPage) b.setAttribute('aria-current', 'page');
+      b.addEventListener('click', function () { goPage(p); });
+      pgNums.appendChild(b);
+    });
+    pgInfo.textContent = '第 ' + curPage + ' / ' + total + ' 页 · 每页 ' + PAGE_SIZE + ' 条 · 共 ' + WALL.length + ' 条祝福';
+  }
+
+  function renderPage(page, opts) {
+    opts = opts || {};
+    var total = totalPages();
+    curPage = clamp(page, 1, total);
+    wallEl.innerHTML = '';
+    if (WALL.length) {
+      var start = (curPage - 1) * PAGE_SIZE;
+      var list = WALL.slice(start, start + PAGE_SIZE);
+      list.forEach(function (item, i) {
+        var el = makeCardEl(item, start + i, opts.hl === (start + i));
+        el.style.animationDelay = Math.min(i * 70, 420) + 'ms';
+        wallEl.appendChild(el);
+      });
+    }
+    updateCount();
+    renderPager();
+  }
+
+  function goPage(p) {
+    var total = totalPages();
+    p = clamp(p, 1, total);
+    if (p === curPage) return;
+    renderPage(p, {});
+    try {
+      var y = wallHeadEl.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch (e) {}
+  }
+  pgPrev.addEventListener('click', function () { goPage(curPage - 1); });
+  pgNext.addEventListener('click', function () { goPage(curPage + 1); });
+
+  /* ================================================================
+     ⑧ 写祝福表单
+     ================================================================ */
+  var STAMPS = ['喜气洋洋', '三羊开泰', '羊眉吐气', '羊羊得意', '平安喜乐', '万事顺遂', '心想事成', '岁岁欢愉'];
+  var INSPIRATIONS = [
+    '愿新的一年，所遇皆温柔，所念皆如愿。',
+    '羊年大吉！愿你喜气洋洋，万事顺遂。',
+    '新的一年，愿你天黑有灯，下雨有伞，路上有良人相伴。',
+    '祝你 2027：三羊开泰，羊眉吐气，羊羊得意！',
+    '愿日子清透，世事温柔，岁岁常欢愉，年年皆胜意。',
+    '愿你在新的一年里，被偏爱，被善待，被认真对待。',
+    '旧岁皆安，新年可期；愿你所求皆得，所行皆坦途。',
+    '羊年到来喜洋洋，愿你健康、快乐、有钱花！',
+    '希望新年的每一个早晨，都值得你期待。',
+    '愿你的努力都有回响，愿你爱的人都在身旁。'
+  ];
+  var selectedStamp = STAMPS[0];
+  var stampList = document.getElementById('stampList');
+  STAMPS.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stamp-chip' + (i === 0 ? ' on' : '');
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+    b.textContent = s;
+    b.addEventListener('click', function () {
+      selectedStamp = s;
+      Array.prototype.forEach.call(stampList.children, function (c) {
+        c.classList.toggle('on', c === b);
+        c.setAttribute('aria-checked', c === b ? 'true' : 'false');
+      });
+    });
+    stampList.appendChild(b);
+  });
+
+  var form = document.getElementById('wishForm');
+  var wName = document.getElementById('wName');
+  var wMsg = document.getElementById('wMsg');
+  var wCount = document.getElementById('wCount');
+  var submitBtn = document.getElementById('submitBtn');
+  var inspireBtn = document.getElementById('inspireBtn');
+  var lastInspire = -1;
+
+  function syncCount() { wCount.textContent = String(wMsg.value.length); }
+  wMsg.addEventListener('input', syncCount);
+  inspireBtn.addEventListener('click', function () {
+    var idx = Math.floor(Math.random() * INSPIRATIONS.length);
+    if (idx === lastInspire) idx = (idx + 1) % INSPIRATIONS.length;
+    lastInspire = idx;
+    wMsg.value = INSPIRATIONS[idx];
+    syncCount();
+    wMsg.focus();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = cleanText(wName.value, 12) || '匿名网友';
+    var message = cleanText(wMsg.value, 60);
+    if (message.length < 2) {
+      showToast('先写下你的祝福吧（至少 2 个字）');
+      wMsg.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    var prevLabel = submitBtn.textContent;
+    submitBtn.textContent = '正在贴上祝福墙…';
+    submitBlessing({ name: name, message: message, stamp: selectedStamp })
+      .then(function (item) {
+        WALL.unshift(item);
+        renderPage(1, { hl: 0 });          /* 新祝福上墙 → 回到第 1 页并高亮第一张 */
+        showToast('祝福已贴上墙 ✦ 正在为你生成贺卡');
+        celebrate();
+        wMsg.value = '';
+        syncCount();
+        return openCardModal(item);
+      })
+      .catch(function (err) {
+        console.warn('[submit]', err);
+        showToast('祝福没贴上去，请检查网络后再试一次');
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      });
+  });
+
+  /* ================================================================
+     ⑨ 贺卡生成（Canvas 1080 × 1440）+ 弹窗 + 分享
+     ================================================================ */
+  var CW = 1080, CH = 1440;
+  var mascotImg = null, mascotTried = false;
+  var modalEl = document.getElementById('cardModal');
+  var cardImg = document.getElementById('cardImg');
+  var cardLoading = document.getElementById('cardLoading');
+  var saveBtn = document.getElementById('saveCardBtn');
+  var shareBtn = document.getElementById('shareCardBtn');
+  var modalItem = null, modalDataUrl = null;
+
+  function loadCorsImage(url) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = url;
+    });
+  }
+  function ensureFonts(text) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var jobs = [];
+    try {
+      jobs.push(document.fonts.load('700 64px "Noto Serif SC"', text));
+      jobs.push(document.fonts.load('900 64px "Noto Serif SC"', text));
+      jobs.push(document.fonts.load('600 44px "Noto Serif SC"', text));
+      jobs.push(document.fonts.load('500 28px "Noto Sans SC"', text));
+      jobs.push(document.fonts.load('400 120px "Ma Shan Zheng"', '羊'));
+    } catch (e) {}
+    return Promise.all(jobs).catch(function () {}).then(function () { return document.fonts.ready; }).catch(function () {});
+  }
+  function rr(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function wrapLines(g, text, maxWidth) {
+    var lines = [], line = '';
+    var chars = Array.from(text);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === '\n') { lines.push(line); line = ''; continue; }
+      var test = line + ch;
+      if (g.measureText(test).width > maxWidth && line) { lines.push(line); line = ch; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function drawCardBurst(g, cx, cy, R, color, alpha, n) {
+    g.save();
+    g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = 3.2; g.lineCap = 'round';
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * TAU + .1;
+      var wob = 0.78 + 0.22 * Math.sin(i * 12.9898);
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * R * 0.26, cy + Math.sin(a) * R * 0.26);
+      g.lineTo(cx + Math.cos(a) * R * wob, cy + Math.sin(a) * R * wob);
+      g.stroke();
+    }
+    g.beginPath(); g.arc(cx, cy, R * .1, 0, TAU); g.fillStyle = color; g.fill();
+    g.restore();
+  }
+
+  async function renderShareCard(item, noImage) {
+    await ensureFonts((item.message || '') + (item.name || '') + (item.stamp || '') + '羊年祝福站扫码进入写下你的新年祝福丁未羊年快乐');
+    if (!mascotTried) { mascotTried = true; mascotImg = await loadCorsImage(ASSETS.ram); }
+    if (!qrReady) { try { await ensureQR(); } catch (e) {} }
+
+    var c = document.createElement('canvas');
+    c.width = CW; c.height = CH;
+    var g = c.getContext('2d');
+
+    /* 背景 */
+    var bg = g.createLinearGradient(0, 0, 0, CH);
+    bg.addColorStop(0, '#4b0c12'); bg.addColorStop(.5, '#65121c'); bg.addColorStop(1, '#320a0d');
+    g.fillStyle = bg; g.fillRect(0, 0, CW, CH);
+
+    var rg = g.createRadialGradient(540, 300, 30, 540, 300, 840);
+    rg.addColorStop(0, 'rgba(255,196,110,.30)');
+    rg.addColorStop(.5, 'rgba(255,170,90,.08)');
+    rg.addColorStop(1, 'rgba(255,170,90,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, CW, CH);
+
+    var vg = g.createLinearGradient(0, 880, 0, CH);
+    vg.addColorStop(0, 'rgba(24,5,7,0)'); vg.addColorStop(1, 'rgba(20,4,6,.5)');
+    g.fillStyle = vg; g.fillRect(0, 880, CW, CH - 880);
+
+    /* 大大淡淡的「羊」字水印 */
+    g.save();
+    g.globalAlpha = .055; g.fillStyle = '#ffd88a';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '400 880px "Ma Shan Zheng","Noto Serif SC",serif';
+    g.fillText('羊', 560, 770);
+    g.restore();
+
+    /* 烟花线条 */
+    drawCardBurst(g, 172, 176, 122, '#ffd88a', .5, 26);
+    drawCardBurst(g, 902, 128, 96, '#ff8f6a', .42, 22);
+    drawCardBurst(g, 936, 470, 70, '#ffd88a', .26, 18);
+    drawCardBurst(g, 118, 520, 62, '#ff9b78', .22, 16);
+
+    /* 金色微尘 */
+    for (var i = 0; i < 90; i++) {
+      g.globalAlpha = Math.random() * .5 + .12;
+      g.fillStyle = Math.random() < .5 ? '#ffd88a' : '#ffb27a';
+      g.beginPath();
+      g.arc(Math.random() * CW, Math.random() * 940, Math.random() * 2.3 + .8, 0, TAU);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+
+    /* 双线金框 + 四角金钉 */
+    g.strokeStyle = 'rgba(255,214,142,.8)'; g.lineWidth = 3; rr(g, 34, 34, CW - 68, CH - 68, 28); g.stroke();
+    g.strokeStyle = 'rgba(255,214,142,.26)'; g.lineWidth = 1.5; rr(g, 50, 50, CW - 100, CH - 100, 20); g.stroke();
+    [[34, 34], [CW - 34, 34], [34, CH - 34], [CW - 34, CH - 34]].forEach(function (p) {
+      g.save(); g.translate(p[0], p[1]); g.rotate(Math.PI / 4);
+      g.fillStyle = '#ffd88a'; g.fillRect(-8, -8, 16, 16);
+      g.restore();
+    });
+
+    /* 顶部年份标签 */
+    g.fillStyle = '#ffd88a';
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = '600 34px "Noto Serif SC", serif';
+    if ('letterSpacing' in g) g.letterSpacing = '8px';
+    g.fillText('2027 · 丁未羊年', 544, 124);
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+    g.strokeStyle = 'rgba(255,214,142,.5)'; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(190, 112); g.lineTo(322, 112);
+    g.moveTo(772, 112); g.lineTo(904, 112);
+    g.stroke();
+
+    /* 吉祥物小羊 / 兜底徽章 */
+    if (mascotImg && !noImage) {
+      g.drawImage(mascotImg, 540 - 155, 142, 310, 310);
+    } else {
+      g.save();
+      g.strokeStyle = 'rgba(255,214,142,.85)'; g.lineWidth = 4;
+      g.beginPath(); g.arc(540, 300, 96, 0, TAU); g.stroke();
+      g.fillStyle = '#ffd88a'; g.font = '400 132px "Ma Shan Zheng", serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('羊', 540, 306);
+      g.restore();
+    }
+
+    /* 祝福语正文：自动字号 + 自动换行 + 垂直居中 */
+    var msg = cleanText(item.message, 60) || '新年快乐，万事顺遂！';
+    var maxW = 824;
+    var fs = 80, lines;
+    while (true) {
+      g.font = '700 ' + fs + 'px "Noto Serif SC","Songti SC",serif';
+      lines = wrapLines(g, msg, maxW);
+      var lhTry = fs * 1.56;
+      if ((lines.length * lhTry <= 430 && lines.length <= 4) || fs <= 42) break;
+      fs -= 4;
+    }
+    var lh = fs * 1.56;
+    var blockTop = 500, blockBottom = 940;
+    var totalH = lines.length * lh;
+    var ty = blockTop + (blockBottom - blockTop - totalH) / 2 + fs * .86;
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#fff4de';
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 16; g.shadowOffsetY = 4;
+    for (var li = 0; li < lines.length; li++) { g.fillText(lines[li], 540, ty); ty += lh; }
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+
+    /* 落款 */
+    var nmText = '—— ' + (cleanText(item.name, 12) || '匿名网友');
+    g.font = '600 44px "Noto Serif SC", serif';
+    g.fillStyle = '#ffd88a';
+    g.fillText(nmText, 540, 1012);
+
+    /* 印章 */
+    var stamp = cleanText(item.stamp, 8) || '平安喜乐';
+    var ss = 112, sx = 846, sy = 934;
+    g.save();
+    g.translate(sx + ss / 2, sy + ss / 2);
+    g.rotate(-0.09);
+    g.fillStyle = '#d8452b'; rr(g, -ss / 2, -ss / 2, ss, ss, 14); g.fill();
+    g.strokeStyle = 'rgba(255,240,215,.85)'; g.lineWidth = 3; rr(g, -ss / 2 + 8, -ss / 2 + 8, ss - 16, ss - 16, 8); g.stroke();
+    g.fillStyle = '#fff1d8'; g.font = '700 40px "Noto Serif SC", serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    var cs = Array.from(stamp).slice(0, 4);
+    var pos = [[-24, -24], [24, -24], [-24, 24], [24, 24]];
+    if (cs.length <= 2) {
+      cs.forEach(function (ch, k) { g.fillText(ch, 0, k === 0 ? -24 : 26); });
+    } else {
+      cs.forEach(function (ch, k) { g.fillText(ch, pos[k][0], pos[k][1] + 2); });
+    }
+    g.restore();
+
+    /* 底部信息条：站点名 + 二维码 */
+    var bx = 80, by = 1134, bw = 920, bh = 214;
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 26; g.shadowOffsetY = 10;
+    g.fillStyle = '#fbf3e2'; rr(g, bx, by, bw, bh, 30); g.fill();
+    g.restore();
+
+    var qs = 162, qx = bx + 34, qy = by + (bh - qs) / 2;
+    var qrOk = false;
+    if (typeof window.qrcode === 'function' && !noImage) {
+      try {
+        var url = siteUrl();
+        var qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var n = qr.getModuleCount();
+        var pad = 9, inner = qs - pad * 2, cell = inner / n;
+        g.fillStyle = '#ffffff'; rr(g, qx, qy, qs, qs, 12); g.fill();
+        g.fillStyle = '#4a0f12';
+        for (var r = 0; r < n; r++) {
+          for (var ccol = 0; ccol < n; ccol++) {
+            if (qr.isDark(r, ccol)) {
+              g.fillRect(qx + pad + ccol * cell, qy + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+        qrOk = true;
+      } catch (e) { qrOk = false; }
+    }
+    if (!qrOk) {
+      g.strokeStyle = '#4a0f12'; g.lineWidth = 3; rr(g, qx, qy, qs, qs, 12); g.stroke();
+      g.fillStyle = '#4a0f12'; g.font = '600 24px "Noto Serif SC", serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('扫码访问', qx + qs / 2, qy + qs / 2);
+    }
+
+    var tx = qx + qs + 30;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#6c1612'; g.font = '900 48px "Noto Serif SC", serif';
+    g.fillText(SITE.name, tx, by + 78);
+    g.fillStyle = '#9a4a38'; g.font = '500 28px "Noto Sans SC", sans-serif';
+    g.fillText('扫码进入 · 写下你的新年祝福', tx, by + 126);
+    g.fillStyle = '#b3806f'; g.font = '500 24px "Noto Sans SC", sans-serif';
+    g.fillText('2027 丁未羊年 · 新年快乐', tx, by + 168);
+
+    /* 底部小字 */
+    g.textAlign = 'center'; g.fillStyle = 'rgba(255,220,170,.55)';
+    g.font = '500 22px "Noto Sans SC", sans-serif';
+    g.fillText('愿每一份心意，都被温柔接住', 540, 1404);
+
+    var dataUrl = null;
+    try { dataUrl = c.toDataURL('image/png'); } catch (e) { dataUrl = null; }
+    if (!dataUrl && !noImage) return renderShareCard(item, true);
+    return dataUrl;
+  }
+
+  function openCardModal(item) {
+    modalItem = item;
+    modalDataUrl = null;
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    cardImg.hidden = true;
+    cardLoading.hidden = false;
+    cardLoading.textContent = '正在为你画贺卡…';
+    saveBtn.removeAttribute('href');
+    return renderShareCard(item).then(function (url) {
+      if (!url) { cardLoading.textContent = '贺卡生成失败，请再试一次'; return; }
+      modalDataUrl = url;
+      cardImg.src = url;
+      cardImg.hidden = false;
+      cardLoading.hidden = true;
+      saveBtn.href = url;
+      saveBtn.download = '羊年祝福-' + (cleanText(item.name, 12) || '匿名网友').replace(/[\\/:*?"<>|]/g, '') + '.png';
+    });
+  }
+  function closeCardModal() {
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    modalItem = null;
+  }
+  modalEl.addEventListener('click', function (e) {
+    if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-close')) closeCardModal();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modalEl.hidden) closeCardModal(); });
+
+  saveBtn.addEventListener('click', function (e) {
+    if (!modalDataUrl) { e.preventDefault(); showToast('贺卡还在绘制中，稍等一下'); }
+  });
+
+  shareBtn.addEventListener('click', function () {
+    if (!modalDataUrl || !modalItem) return;
+    var text = '「' + modalItem.message + '」—— ' + (modalItem.name || '匿名网友') + ' 的羊年祝福 · ' + SITE.name;
+    var doCopy = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text + '\n' + siteUrl()).then(function () {
+          showToast('祝福文字已复制，可以粘贴发给好友；图片请点「保存图片」');
+        }).catch(function () { showToast('请长按图片保存后发送给好友'); });
+      } else {
+        showToast('请长按图片保存后发送给好友');
+      }
+    };
+    (async function () {
+      try {
+        var blob = await (await fetch(modalDataUrl)).blob();
+        var file = new File([blob], '羊年祝福贺卡.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '羊年祝福贺卡', text: text });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      } catch (e) {}
+      doCopy();
+    })();
+  });
+
+  /* ================================================================
+     ⑩ 导航 / 滚动显现 / 初始化
+     ================================================================ */
+  var navEl = document.getElementById('nav');
+  function onScroll() { navEl.classList.toggle('scrolled', window.scrollY > 36); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function initReveal() {
+    var nodes = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(nodes, function (n) { n.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .14 });
+    Array.prototype.forEach.call(nodes, function (n) { io.observe(n); });
+  }
+
+  function init() {
+    initReveal();
+    buildSticks();
+    ensureQR();            /* 后台静默加载二维码库 */
+    wallModeEl.textContent = cloudOn() ? '云端同步 · 所有访客可见' : '本地体验模式 · 接入云端后所有访客可见';
+    fetchBlessings().then(function (list) {
+      WALL = list || [];
+      renderPage(1, {});
+    }).catch(function () {
+      WALL = localList();
+      renderPage(1, {});
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
